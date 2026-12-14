@@ -269,22 +269,22 @@ else if(OWN.length){let k=0;const v=document.createElement('video');Object.assig
 else{
  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
  window.onYouTubeIframeAPIReady=()=>{
-  // one player per source video, loaded once; cuts jump between them with seekTo
-  const keys=Object.keys(SRCV),P={},D={};let k=0,cur=null,ready=0;
+  // One player per source video, loaded once; each cut is a jump inside it.
+  // Hidden players are left to play through any YouTube ad before they are used.
+  const keys=Object.keys(SRCV),P={},D={},started={};let k=0,cur=null,ready=0;
   const vars={autoplay:1,mute:1,controls:0,disablekb:1,playsinline:1,rel:0,iv_load_policy:3,cc_load_policy:0};
-  const firstAt=key=>CUTS.find(c=>c[0]===key)[1];
+  const nextOf=(key,from)=>{for(let j=1;j<=CUTS.length;j++){const c=CUTS[(from+j)%CUTS.length];if(c[0]===key)return c[1]}};
   keys.forEach(key=>{const v=SRCV[key],d=document.createElement('div');d.className='pl';d.dataset.t=v.t;const slot=document.createElement('div');d.appendChild(slot);bgv.appendChild(d);D[key]=d;
-   P[key]=new YT.Player(slot,{videoId:v.id,host:'https://www.youtube-nocookie.com',playerVars:{...vars,start:firstAt(key)},events:{onReady:e=>{e.target.mute();try{e.target.unloadModule('captions')}catch(_){};fit();if(++ready===keys.length)go()}}})});
-  const ok=p=>p.getPlayerState&&[1,2,3].includes(p.getPlayerState());
+   P[key]=new YT.Player(slot,{videoId:v.id,host:'https://www.youtube-nocookie.com',playerVars:{...vars,start:CUTS.find(c=>c[0]===key)[1]},events:{onReady:e=>{e.target.mute();try{e.target.unloadModule('captions')}catch(_){};fit();if(++ready===keys.length)go()}}})});
+  const usable=key=>key===cur||(started[key]&&[1,2,3].includes(P[key].getPlayerState()));
   function show(i){const [key,st]=CUTS[i];const p=P[key];p.seekTo(st,true);p.playVideo();
-   if(cur!==key){if(cur)D[cur].classList.remove('on');D[key].classList.add('on');const old=cur;cur=key;if(old)setTimeout(()=>prep(old),600)}k=i;
-   const [nk,ns]=CUTS[(i+1)%CUTS.length];if(nk!==cur)prep(nk)}
-  function prep(key){const nxt=CUTS.slice(k+1).concat(CUTS).find(c=>c[0]===key);if(nxt&&key!==cur){P[key].seekTo(nxt[1],true);setTimeout(()=>{if(key!==cur)P[key].pauseVideo()},400)}}
-  function go(){keys.forEach(x=>{if(x!==CUTS[0][0])P[x].pauseVideo()});show(0);
-   setInterval(()=>{const p=P[cur],st=p.getPlayerState();if(st===2||st===5||st===-1)p.playVideo();
-    if(st===0||(st===1&&p.getCurrentTime()>=CUTS[k][1]+LEN)){const n=(k+1)%CUTS.length,np=P[CUTS[n][0]];
-     if(CUTS[n][0]===cur||ok(np))show(n);else{const alt=(n+1)%CUTS.length;if(CUTS[alt][0]===cur||ok(P[CUTS[alt][0]])){k=n;show(alt)}}}
-    keys.forEach(x=>{if(x!==cur&&P[x].getPlayerState&&P[x].getPlayerState()===1&&D[x].dataset.prepped)P[x].pauseVideo()});
+   if(cur!==key){if(cur)D[cur].classList.remove('on');D[key].classList.add('on');const old=cur;cur=key;if(old)setTimeout(()=>{if(old!==cur){P[old].seekTo(nextOf(old,k),true);P[old].pauseVideo()}},600)}k=i}
+  function go(){
+   setInterval(()=>{
+    keys.forEach(x=>{if(x===cur)return;const s=P[x].getPlayerState();if(!started[x]){if(s===1){started[x]=1;P[x].seekTo(nextOf(x,k),true);P[x].pauseVideo()}else if(s!==3)P[x].playVideo()}});
+    if(cur===null){const f=CUTS.findIndex(c=>started[c[0]]);if(f>=0)show(f);return}
+    const p=P[cur],st=p.getPlayerState();if(st===2||st===5||st===-1)p.playVideo();
+    if(st===0||(st===1&&p.getCurrentTime()>=CUTS[k][1]+LEN)){for(let j=1;j<=CUTS.length;j++){const n=(k+j)%CUTS.length;if(usable(CUTS[n][0])){show(n);break}}}
    },250);
   }
  };
