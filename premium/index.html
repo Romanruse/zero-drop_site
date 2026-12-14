@@ -43,6 +43,9 @@ nav.solid .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .bgv .pl.on{opacity:1}
 .bgv iframe{position:absolute;border:0;pointer-events:none}
 .bgv .own{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cut{position:absolute;inset:0;background:#0c0d0f;opacity:0;pointer-events:none;z-index:1}
+.cut.go{animation:cut .3s ease-out}
+@keyframes cut{0%,30%{opacity:.9}100%{opacity:0}}
 .bgv svg{position:absolute;inset:0;width:100%;height:100%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,11,.45) 0%,rgba(8,9,11,0) 30%,rgba(8,9,11,.15) 55%,rgba(8,9,11,.8) 100%);pointer-events:none}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,8vh,88px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
@@ -177,13 +180,14 @@ footer a{text-decoration:none}footer a:hover{color:#f2f2ef}
 
 <header class="hero" id="top">
   <div class="bgv" id="bgv" aria-hidden="true"></div>
+  <div class="cut" id="cut" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <h1>Grip that leaves no trace.</h1>
       <p>A liquid chalk made for all star cheer. It locks in your grip for the whole routine, then stays on your hands instead of the mat, your uniform or your flyer's shoes.</p>
       <div class="row"><a class="btn" href="#product">Explore the chalk<span class="ar">→</span></a><a class="btn line" href="#compare">Why it's different</a></div>
     </div>
-    <div class="cap"><i></i>Partner stunts, NCA</div>
+    <div class="cap"><i></i><span id="chipt">Partner stunts, NCA</span></div>
   </div>
 </header>
 
@@ -362,12 +366,14 @@ const still=()=>{bgv.innerHTML=`<svg viewBox="0 0 1600 900" preserveAspectRatio=
 // Hero video: one full-screen player that cuts through short wide partner stunt clips from YouTube
 // (start/stop times, nothing downloaded). Same setup as the first site. Swap in your own clips via OWN.
 const SRCV={a:{id:'ucIttR7_RI8',t:'wide'},b:{id:'w2i73q2_RbA',t:'wide'},c:{id:'et5Dd0WHZo4',t:'wide'}};
-const CUTS=[['a',25,6],['c',32,5],['b',16,4],['a',37,4],['c',40,5],['b',32,5],['a',44,5],['c',47,4],['b',51,4],['a',53,4],['c',56,6],['c',26,3]];
+// [source, start second, length]: each window was checked frame by frame so the flyer is up the whole time
+const CUTS=[['a',25,6],['c',32,5],['b',16,4],['c',26,3],['a',37,4],['c',40,5],['b',32,5],['a',44,5],['c',47,4],['b',51,4],['a',53,4],['c',56,6]];
 const LEN=6,OWN=[];
 const fit=()=>{const W=bgv.clientWidth,H=bgv.clientHeight;bgv.querySelectorAll('.pl').forEach(p=>{const f=p.querySelector('iframe');if(!f)return;const tall=p.dataset.t==='tall';
  // wide clips are never cropped: the whole 16:9 frame always fits inside the hero
  let Hf,Wf,top;if(tall){Hf=Math.max(H,W*16/9);Wf=Hf*16/9;top=(H-Hf)*0.42}else{Hf=Math.min(H,W*9/16);Wf=Hf*16/9;top=Math.min((H-Hf)/2,68)}
- f.style.width=Wf+'px';f.style.height=Hf+'px';f.style.left=(W-Wf)/2+'px';f.style.top=top+'px'})};
+ // extra player height above and below the video: YouTube's title bar and logo land there and are clipped away, the video itself is not
+ const pad=tall?0:Math.max(70,Hf*.12);f.style.width=Wf+'px';f.style.height=Hf+2*pad+'px';f.style.left=(W-Wf)/2+'px';f.style.top=top-pad+'px';f.style.clipPath=`inset(${pad}px 0 ${pad}px 0)`})};
 const rob=new ResizeObserver(fit);rob.observe(bgv);
 if(framed||reduce){still()}
 else if(OWN.length){let k=0;const v=document.createElement('video');Object.assign(v,{muted:true,autoplay:true,playsInline:true,src:OWN[0]});v.className='own';v.onended=()=>{k=(k+1)%OWN.length;v.src=OWN[k];v.play()};bgv.appendChild(v)}
@@ -375,21 +381,39 @@ else{
  still();
  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
  window.onYouTubeIframeAPIReady=()=>{
-  const keys=Object.keys(SRCV),P={},D={},started={},bad={};let k=0,cur=null,ready=0;
-  setTimeout(()=>go(),5000); // the still drawing stays underneath if no clip ever plays
+  // One player per source video, loaded once; each cut is a jump inside it.
+  // Hidden players are left to play through any YouTube ad before they are used.
+  const keys=Object.keys(SRCV),P={},D={},started={},bad={};
+  const chipt=document.getElementById('chipt'),cutEl=document.getElementById('cut');chipt.textContent='Loading stunt clips…';
+  const fallback=()=>{if(cur===null)chipt.textContent='Clips unavailable right now'};setTimeout(()=>go(),5000);let k=0,cur=null,ready=0;
   const vars={autoplay:1,mute:1,controls:0,disablekb:1,playsinline:1,rel:0,iv_load_policy:3,cc_load_policy:0};
   const nextOf=(key,from)=>{for(let j=1;j<=CUTS.length;j++){const c=CUTS[(from+j)%CUTS.length];if(c[0]===key)return c[1]}};
   keys.forEach(key=>{const v=SRCV[key],d=document.createElement('div');d.className='pl';d.dataset.t=v.t;const slot=document.createElement('div');d.appendChild(slot);bgv.appendChild(d);D[key]=d;
-   P[key]=new YT.Player(slot,{videoId:v.id,host:'https://www.youtube-nocookie.com',playerVars:{...vars,start:CUTS.find(c=>c[0]===key)[1]},events:{onError:()=>{bad[key]=1},onReady:e=>{e.target.mute();try{e.target.unloadModule('captions')}catch(_){};fit();if(++ready===keys.length)go()}}})});
+   P[key]=new YT.Player(slot,{videoId:v.id,host:'https://www.youtube-nocookie.com',playerVars:{...vars,start:CUTS.find(c=>c[0]===key)[1]},events:{onError:()=>{bad[key]=1;if(keys.every(x=>bad[x]))fallback()},onReady:e=>{e.target.mute();try{e.target.unloadModule('captions')}catch(_){};fit();if(++ready===keys.length)go()}}})});
   const usable=key=>!bad[key]&&(key===cur||started[key]&&[1,2,3].includes(P[key].getPlayerState()));
-  function show(i){const [key,st]=CUTS[i];const p=P[key];p.seekTo(st,true);p.playVideo();
-   if(cur!==key){if(cur)D[cur].classList.remove('on');D[key].classList.add('on');const old=cur;cur=key;if(old)setTimeout(()=>{if(old!==cur){P[old].seekTo(nextOf(old,k),true);P[old].pauseVideo()}},600)}k=i}
+  // A new source only becomes visible once it is actually playing from its start point;
+  // until then the previous clip stays on screen, so there is never an empty frame between cuts.
+  // Each cut hands over 0.7s before its window ends, because the swap takes about that long to show.
+  // The next clip's player starts rolling hidden PRE seconds before its cut (from start-PRE), so when it
+  // swaps in it is already playing at its start point: no frozen or buffering frames. Until it is moving,
+  // the previous clip stays on screen. Consecutive cuts always use different source videos.
+  const PRE=1.5;let swapOld=null,swapAt=0,pre=null,lastT=-1;
+  const ok=x=>!bad[x]&&(usable(x)||started[x]);
+  const nextIdx=()=>{for(const same of [false,true])for(let j=1;j<=CUTS.length;j++){const n=(k+j)%CUTS.length,x=CUTS[n][0];if((x===cur)===same&&ok(x))return n}return -1};
+  function finishSwap(){D[cur].classList.add('on');if(swapOld){D[swapOld].classList.remove('on');const o=swapOld;setTimeout(()=>{if(o!==cur){P[o].pauseVideo()}},300)}swapOld=null}
+  function show(i){chipt.textContent='Partner stunts, NCA';const [key,st]=CUTS[i];const p=P[key];
+   if(!(pre&&pre.n===i))p.seekTo(Math.max(0,st-(cur===null||cur===key?0:PRE)),true);p.playVideo();pre=null;lastT=-1;
+   if(cur===key){cutEl.classList.remove('go');void cutEl.offsetWidth;cutEl.classList.add('go')}
+   else{if(swapOld)finishSwap();const old=cur;cur=key;k=i;if(old===null){finishSwap()}else{swapOld=old;swapAt=Date.now()}}k=i}
   function go(){if(go.on)return;go.on=1;
    setInterval(()=>{
-    keys.forEach(x=>{if(x===cur||bad[x]||!P[x].getPlayerState)return;const s=P[x].getPlayerState();if(!started[x]){if(s===1){started[x]=1;P[x].seekTo(nextOf(x,k),true);P[x].pauseVideo()}else if(s!==3)P[x].playVideo()}});
+    keys.forEach(x=>{if(x===cur||x===swapOld||bad[x]||!P[x].getPlayerState)return;const s=P[x].getPlayerState();if(!started[x]){if(s===1){started[x]=1;P[x].seekTo(nextOf(x,k),true);P[x].pauseVideo()}else if(s!==3)P[x].playVideo()}else if(pre&&pre.key===x&&s!==1&&s!==3)P[x].playVideo()});
     if(cur===null){const f=CUTS.findIndex(c=>started[c[0]]);if(f>=0)show(f);return}
-    const p=P[cur],st=p.getPlayerState();if(st===2||st===5||st===-1)p.playVideo();
-    if(st===0||(st===1&&p.getCurrentTime()>=CUTS[k][1]+(CUTS[k][2]||LEN))){for(let j=1;j<=CUTS.length;j++){const n=(k+j)%CUTS.length;if(usable(CUTS[n][0])){show(n);break}}}
+    const p=P[cur],st=p.getPlayerState(),t=p.getCurrentTime(),[,cs,cl]=CUTS[k],end=cs+(cl||LEN)-.7;
+    if(swapOld){const moving=st===1&&t>=cs-.05&&lastT>=0&&t>lastT;lastT=t;if(moving||Date.now()-swapAt>3500)finishSwap();else{if(st===2||st===5||st===-1)p.playVideo();return}}
+    if(st===2||st===5||st===-1)p.playVideo();
+    if(st===1&&!pre&&end-t<=PRE){const n=nextIdx();if(n>=0&&CUTS[n][0]!==cur){const q=P[CUTS[n][0]];q.seekTo(Math.max(0,CUTS[n][1]-PRE),true);q.playVideo();pre={n,key:CUTS[n][0]}}}
+    if(st===0||(st===1&&t>=end)){const n=pre?pre.n:nextIdx();if(n>=0)show(n)}
    },250);
   }
  };
