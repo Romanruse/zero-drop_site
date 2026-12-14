@@ -413,7 +413,7 @@ const standIn=(t,i)=>{t.innerHTML=`<div class="sub" style="background:radial-gra
 // which are zoomed to fill the width. Swap in your own clips later via OWN.
 const SRCV={a:{id:'ucIttR7_RI8',t:'wide'},b:{id:'w2i73q2_RbA',t:'wide'},c:{id:'et5Dd0WHZo4',t:'wide'}};
 // [source, start second, length]: each window was checked frame by frame so the flyer is up the whole time
-const CUTS=[['a',25,6],['c',32,5],['b',16,4],['a',37,4],['c',40,5],['b',32,5],['a',44,5],['c',47,4],['b',51,4],['a',53,4],['c',56,6],['c',26,3]];
+const CUTS=[['a',25,6],['c',32,5],['b',16,4],['c',26,3],['a',37,4],['c',40,5],['b',32,5],['a',44,5],['c',47,4],['b',51,4],['a',53,4],['c',56,6]];
 const LEN=6,OWN=[];
 const bgv=document.getElementById('bgv');
 const fit=()=>{const W=bgv.clientWidth,H=bgv.clientHeight;bgv.querySelectorAll('.pl').forEach(p=>{const f=p.querySelector('iframe');if(!f)return;const tall=p.dataset.t==='tall';
@@ -439,18 +439,25 @@ else{
   const usable=key=>!bad[key]&&(key===cur||started[key]&&[1,2,3].includes(P[key].getPlayerState()));
   // A new source only becomes visible once it is actually playing from its start point;
   // until then the previous clip stays on screen, so there is never an empty frame between cuts.
-  let swapOld=null,swapAt=0;
-  function finishSwap(){D[cur].classList.add('on');if(swapOld){D[swapOld].classList.remove('on');const o=swapOld;setTimeout(()=>{if(o!==cur){P[o].seekTo(nextOf(o,k),true);P[o].pauseVideo()}},300)}swapOld=null}
-  function show(i){chipt.textContent='Partner stunts, NCA';const [key,st]=CUTS[i];const p=P[key];p.seekTo(st,true);p.playVideo();
+  // The next clip's player starts rolling hidden PRE seconds before its cut (from start-PRE), so when it
+  // swaps in it is already playing at its start point: no frozen or buffering frames. Until it is moving,
+  // the previous clip stays on screen. Consecutive cuts always use different source videos.
+  const PRE=1.5;let swapOld=null,swapAt=0,pre=null,lastT=-1;
+  const nextIdx=()=>{for(let j=1;j<=CUTS.length;j++){const n=(k+j)%CUTS.length;if(usable(CUTS[n][0])||(CUTS[n][0]!==cur&&started[CUTS[n][0]]&&!bad[CUTS[n][0]]))return n}return -1};
+  function finishSwap(){D[cur].classList.add('on');if(swapOld){D[swapOld].classList.remove('on');const o=swapOld;setTimeout(()=>{if(o!==cur){P[o].pauseVideo()}},300)}swapOld=null}
+  function show(i){chipt.textContent='Partner stunts, NCA';const [key,st]=CUTS[i];const p=P[key];
+   if(!(pre&&pre.n===i))p.seekTo(Math.max(0,st-(cur===null||cur===key?0:PRE)),true);p.playVideo();pre=null;lastT=-1;
    if(cur===key){cutEl.classList.remove('go');void cutEl.offsetWidth;cutEl.classList.add('go')}
    else{if(swapOld)finishSwap();const old=cur;cur=key;k=i;if(old===null){finishSwap()}else{swapOld=old;swapAt=Date.now()}}k=i}
   function go(){if(go.on)return;go.on=1;
    setInterval(()=>{
-    keys.forEach(x=>{if(x===cur||bad[x]||!P[x].getPlayerState)return;const s=P[x].getPlayerState();if(!started[x]){if(s===1){started[x]=1;P[x].seekTo(nextOf(x,k),true);P[x].pauseVideo()}else if(s!==3)P[x].playVideo()}});
+    keys.forEach(x=>{if(x===cur||x===swapOld||bad[x]||!P[x].getPlayerState)return;const s=P[x].getPlayerState();if(!started[x]){if(s===1){started[x]=1;P[x].seekTo(nextOf(x,k),true);P[x].pauseVideo()}else if(s!==3)P[x].playVideo()}else if(pre&&pre.key===x&&s!==1&&s!==3)P[x].playVideo()});
     if(cur===null){const f=CUTS.findIndex(c=>started[c[0]]);if(f>=0)show(f);return}
-    const p=P[cur],st=p.getPlayerState();
-    if(swapOld&&((st===1&&p.getCurrentTime()>=CUTS[k][1]-.15)||Date.now()-swapAt>3000))finishSwap();if(st===2||st===5||st===-1)p.playVideo();
-    if(st===0||(st===1&&p.getCurrentTime()>=CUTS[k][1]+(CUTS[k][2]||LEN))){for(let j=1;j<=CUTS.length;j++){const n=(k+j)%CUTS.length;if(usable(CUTS[n][0])){show(n);break}}}
+    const p=P[cur],st=p.getPlayerState(),t=p.getCurrentTime(),[,cs,cl]=CUTS[k],end=cs+(cl||LEN);
+    if(swapOld){const moving=st===1&&t>=cs-.05&&lastT>=0&&t>lastT;lastT=t;if(moving||Date.now()-swapAt>3500)finishSwap();else{if(st===2||st===5||st===-1)p.playVideo();return}}
+    if(st===2||st===5||st===-1)p.playVideo();
+    if(st===1&&!pre&&end-t<=PRE){const n=nextIdx();if(n>=0&&CUTS[n][0]!==cur){const q=P[CUTS[n][0]];q.seekTo(Math.max(0,CUTS[n][1]-PRE),true);q.playVideo();pre={n,key:CUTS[n][0]}}}
+    if(st===0||(st===1&&t>=end)){const n=pre?pre.n:nextIdx();if(n>=0)show(n)}
    },250);
   }
  };
