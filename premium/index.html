@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zero Drop premium</title>
+<meta name="claude:search" content="A premium, minimal landing page concept for a no-mess liquid chalk made for all star cheerleaders. A full-screen hero cuts through short partner stunt clips, then a product section lets you pick a bottle colorway and a pack (single bottle, stunt group of four, or whole team with an athlete count) and see the bottles change. Also a comparison with regular liquid chalk, how-to steps, FAQ and a waitlist. Warm cream and graphite look with serif headlines, a slow word ticker, a spinning seal and small colour pops, like a luxury skincare or high-end sportswear shop.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5efe4,#14120f);--soft:light-dark(#ebe2d2,#1d1a16);--ink:light-dark(#16140f,#f3ede2);--mute:light-dark(#6b6355,#aba294);--line:light-dark(#ddd2bf,#2e2a24);--acc:light-dark(#2c5d99,#a9c1de);--cap:#a9c1de;--serif:"Instrument Serif",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(36px,5vw,60px)}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(64px,9vw,128px)}
+.lede{color:var(--mute);font-size:17px;max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;border:1px solid var(--ink);cursor:pointer;font:inherit;font-weight:500;transition:opacity .2s}
+.btn:hover{opacity:.85}
+.btn.line{background:transparent;color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .3s,color .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:var(--bg);color:var(--ink);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{font-family:var(--serif);font-size:26px;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{opacity:1}
+nav .btn{min-height:40px;padding:0 18px;background:#fff;color:#111214;border-color:#fff;font-size:15px}
+nav.solid .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:760px){nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;color:#fff;background:#0c0d0f;overflow:hidden;display:flex;align-items:flex-end}
+.bgv{position:absolute;inset:0;overflow:hidden}
+.bgv .pl{position:absolute;inset:0;opacity:0;transition:opacity .5s;background:#0c0d0f}
+.bgv .pl.on{opacity:1}
+.bgv iframe{position:absolute;border:0;pointer-events:none}
+.bgv .own{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bgv svg{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,11,.45) 0%,rgba(8,9,11,0) 30%,rgba(8,9,11,.15) 55%,rgba(8,9,11,.8) 100%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,8vh,88px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.hero h1{font-size:clamp(48px,8vw,112px);max-width:9em}
+.hero p{font-size:18px;max-width:30em;margin:20px 0 32px;color:rgba(255,255,255,.85)}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn{background:#fff;color:#111214;border-color:#fff}
+.hero .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.cap{font-size:14px;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.cap i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.9}
+@media(max-width:640px){.hero .wrap{grid-template-columns:1fr}}
+
+/* statement */
+.state{font-family:var(--serif);font-size:clamp(30px,4.2vw,54px);line-height:1.15;max-width:22em}
+.state em{color:var(--acc)}
+
+/* product */
+.prod{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.stage{position:relative;background:var(--soft);border-radius:4px;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden}
+.stage #bt{width:62%;height:auto;transition:width .4s}
+.cnt{position:absolute;right:24px;bottom:20px;font-family:var(--serif);font-size:44px;color:var(--ink)}
+.stage .tag{position:absolute;left:24px;top:20px;font-size:14px;color:var(--mute)}
+.buy h2{margin-bottom:10px}
+.price{color:var(--mute);margin-bottom:32px}
+.opt{border:0;padding:0;margin:0 0 28px}
+.opt legend{font-size:14px;color:var(--mute);margin-bottom:12px;padding:0}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw label{position:relative;cursor:pointer}
+.sw input{position:absolute;opacity:0}
+.sw span{display:block;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);box-shadow:inset 0 0 0 4px var(--bg)}
+.sw input:checked+span{border:1.5px solid var(--ink)}
+.sw input:focus-visible+span{outline:2px solid var(--acc);outline-offset:3px}
+.swn{font-size:15px;margin-top:10px}
+.packs{display:grid;gap:10px}
+.packs label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;border:1px solid var(--line);border-radius:4px;padding:16px 18px;cursor:pointer;transition:border-color .2s}
+.packs label:has(input:checked){border-color:var(--ink)}
+.packs input[type=radio]{appearance:none;width:18px;height:18px;border:1px solid var(--mute);border-radius:50%;margin:0;display:grid;place-items:center}
+.packs input[type=radio]:checked{border-color:var(--ink)}
+.packs input[type=radio]:checked::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.packs b{font-weight:500}
+.packs small{color:var(--mute);font-size:14px;grid-column:2}
+.packs .q{font-size:14px;color:var(--mute);grid-row:1/3;grid-column:3}
+.ath{grid-column:2/4;display:flex;align-items:center;gap:12px;margin-top:8px;font-size:15px;color:var(--mute)}
+.ath input{width:90px;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);min-height:44px}
+.sum{margin:20px 0;font-size:15px;min-height:1.6em}
+.buy .btn{width:100%}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+@media(max-width:860px){.prod{grid-template-columns:1fr}.stage{aspect-ratio:1}}
+
+/* pillars */
+.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:56px}
+.pil div{padding:32px 32px 0 0}
+.pil div+div{padding-left:32px;border-left:1px solid var(--line)}
+.pil h3{font-size:30px;margin-bottom:10px}
+.pil p{color:var(--mute)}
+@media(max-width:760px){.pil{grid-template-columns:1fr}.pil div,.pil div+div{padding:28px 0;border-left:0;border-bottom:1px solid var(--line)}}
+
+/* compare */
+.soft{background:var(--soft)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(32px,5vw,80px);align-items:start}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:20px 16px 20px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;font-size:14px;color:var(--mute)}
+td:first-child{color:var(--mute);width:28%}
+td:last-child{font-weight:500}
+td:last-child::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:10px;vertical-align:2px}
+@media(max-width:860px){.cmp{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:56px}
+.steps svg{width:56px;height:56px;margin-bottom:20px;stroke:var(--ink);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.steps h3{font-size:30px;margin-bottom:8px}
+.steps p{color:var(--mute)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(32px,5vw,80px)}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 0;font-size:18px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:12px;height:12px;flex:none;background:linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1px 100% no-repeat;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 24px;color:var(--mute);max-width:38em}
+@media(max-width:860px){.faq{grid-template-columns:1fr}}
+
+/* join */
+.join{background:#1c1915;color:#f2f2ef;color-scheme:dark}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end}
+.join h2{font-size:clamp(44px,6vw,80px)}
+.join .lede{color:#a3a6ab;margin-top:16px}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+form input,form select{font:inherit;font-size:16px;padding:0 18px;min-height:52px;border-radius:4px;border:1px solid #3a3c41;background:transparent;color:#f2f2ef}
+form input::placeholder{color:#8b8e93}
+form select option{color:#111214;background:#fff}
+form .btn{grid-column:1/-1;background:#f2f2ef;color:#111214;border-color:#f2f2ef;min-height:52px}
+#msg{grid-column:1/-1;font-size:15px;color:#c9cbce;min-height:1.6em}
+@media(max-width:760px){.join .wrap,form{grid-template-columns:1fr}}
+footer{background:#1c1915;color:#9a9283;font-size:14px;border-top:1px solid #322d26;padding:40px 0}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer .logo{color:#f2f2ef;font-size:22px;margin:0}
+footer ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:#f2f2ef}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;background:var(--soft)}
+.marq div{display:flex;gap:40px;width:max-content;animation:mq 40s linear infinite;font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,32px);white-space:nowrap}
+.marq span{display:flex;align-items:center;gap:40px}
+.marq span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--cap)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.stage .seal{position:absolute;right:18px;top:18px;width:104px;height:104px;animation:spin 24s linear infinite}
+.seal text{font-size:10.5px;letter-spacing:.1em;fill:var(--ink)}
+.seal circle{fill:var(--cap)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage #bt.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.94) rotate(-2deg)}100%{transform:none}}
+.sw span{transition:transform .2s}.sw label:hover span{transform:translateY(-3px)}
+.btn .ar{display:inline-block;margin-left:8px;transition:transform .2s}.btn:hover .ar{transform:translateX(4px)}
+.pil div{transition:transform .25s}.pil div:hover{transform:translateY(-4px)}
+.pil h3::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--cap);margin-right:12px;vertical-align:4px}
+.steps div:hover svg{transform:rotate(-8deg) scale(1.06)}.steps svg{transition:transform .3s}
+.join .pop{background:var(--cap);border-color:var(--cap);color:#16140f}
+.join h2 i{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--cap);margin-left:.04em}
+@media(prefers-reduced-motion:reduce){.marq div,.seal{animation:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top">Zero Drop</a>
+  <ul><li><a href="#product">The chalk</a></li><li><a href="#compare">Why it's different</a></li><li><a href="#use">How to use</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <a class="btn" href="#join">Join the waitlist</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="bgv" id="bgv" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h1>Grip that leaves no trace.</h1>
+      <p>A liquid chalk made for all star cheer. It locks in your grip for the whole routine, then stays on your hands instead of the mat, your uniform or your flyer's shoes.</p>
+      <div class="row"><a class="btn" href="#product">Explore the chalk<span class="ar">→</span></a><a class="btn line" href="#compare">Why it's different</a></div>
+    </div>
+    <div class="cap"><i></i>Partner stunts, NCA</div>
+  </div>
+</header>
+
+<section class="band"><div class="wrap">
+  <p class="state">Regular liquid chalk dries to powder, and powder goes everywhere. Zero Drop is being made to dry <em>into your skin</em> and stay there.</p>
+</div></section>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band" id="product" ><div class="wrap">
+  <div class="prod">
+    <div class="stage">
+      <span class="tag" id="tag">Glacier</span>
+      <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="9"/><text><textPath href="#ring">Made for cheer · Zero mess · No dust ·</textPath></text></svg>
+      <svg id="bt" viewBox="0 0 300 440" role="img" aria-label="One Zero Drop bottle">
+        <defs>
+          <linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#e9eaec"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#c9cbd0"/></linearGradient>
+          <linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".4" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+          <g id="b1">
+            <rect x="108" y="20" width="84" height="74" rx="8" style="fill:var(--cap)"/>
+            <rect x="108" y="20" width="84" height="74" rx="8" fill="url(#gs)"/>
+            <rect x="118" y="94" width="64" height="10" fill="#cfd1d5"/>
+            <path d="M78 140q0-36 36-36h72q36 0 36 36v246q0 30-30 30H108q-30 0-30-30z" fill="url(#gb)"/>
+            <path d="M92 140q0-22 22-22h4v284h-4q-22 0-22-18z" fill="#fff" opacity=".8"/>
+            <text x="150" y="232" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-size="40" fill="#111214">Zero</text>
+            <text x="150" y="270" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-size="40" fill="#111214">Drop</text>
+            <rect x="128" y="288" width="44" height="1.5" style="fill:var(--cap)"/>
+            <text x="150" y="314" text-anchor="middle" font-family="Inter Tight,Arial" font-size="11" fill="#555960">No-mess liquid chalk</text>
+            <text x="150" y="384" text-anchor="middle" font-family="Inter Tight,Arial" font-size="11" fill="#8b8e93">50 ml</text>
+          </g>
+        </defs>
+        <g id="bl"></g>
+      </svg>
+      <span class="cnt" id="cnt" hidden></span>
+    </div>
+    <div class="buy">
+      <h2>Zero Drop liquid chalk</h2>
+      <p class="price">50 ml. Price announced with the first batch.</p>
+      <fieldset class="opt">
+        <legend>Colorway</legend>
+        <div class="sw" id="sw"></div>
+      </fieldset>
+      <fieldset class="opt packs" id="packs">
+        <legend>Pack</legend>
+        <label><input type="radio" name="pack" id="pk1" value="1" checked><b>Single bottle</b><span class="q">1 bottle</span><small>One for your bag</small></label>
+        <label><input type="radio" name="pack" id="pk2" value="4"><b>Stunt group</b><span class="q">4 bottles</span><small>Two bases, a backspot and a flyer</small></label>
+        <label><input type="radio" name="pack" id="pk3" value="t"><b>Whole team</b><span class="q" id="tq">20 bottles</span><small>One bottle per athlete</small>
+          <span class="ath">Athletes on the team<input type="number" id="ath" min="2" max="60" value="20" inputmode="numeric" aria-label="Athletes on the team"></span></label>
+      </fieldset>
+      <p class="sum" id="sum" role="status"></p>
+      <a class="btn" href="#join">Join the waitlist</a>
+      <p class="note">Colorways and packs are concepts. Nothing here is for sale yet.</p>
+    </div>
+  </div>
+  <div class="pil">
+    <div><h3>Locks in fast</h3><p>Designed to dry matte before you reach the mat, so you're not waving your hands while the team is already in formation.</p></div>
+    <div><h3>Stays on skin</h3><p>Made to bind to your palms instead of drying to loose powder that dusts black uniforms and white shoes.</p></div>
+    <div><h3>Lasts the routine</h3><p>Built to hold through two and a half minutes of stunts and pyramid, then wash off with soap and water.</p></div>
+  </div>
+  <p class="note">These are the goals the formula is being developed to meet, not tested results.</p>
+</div></section>
+
+<section class="band soft" id="compare"><div class="wrap cmp">
+  <div>
+    <h2>Where the chalk ends up</h2>
+    <p class="lede" style="margin-top:16px">Most teams already use liquid chalk. The grip is good. What it leaves behind is the problem.</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>Regular liquid chalk</th><th>Zero Drop, by design</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="use"><div class="wrap">
+  <h2>How to use it</h2>
+  <div class="steps">
+    <div><svg viewBox="0 0 56 56"><path d="M28 8c7 10 13 17 13 25a13 13 0 0 1-26 0c0-8 6-15 13-25z"/></svg><h3>Squeeze</h3><p>One small drop into your palm before warm-ups. A little covers both hands.</p></div>
+    <div><svg viewBox="0 0 56 56"><path d="M16 46V22a3 3 0 0 1 6 0v10M22 28V16a3 3 0 0 1 6 0v14M28 28V18a3 3 0 0 1 6 0v14M34 30v-6a3 3 0 0 1 6 0v12c0 7-5 12-12 12h-4c-5 0-8-2-10-6"/></svg><h3>Rub in</h3><p>Spread over palms, fingers and wrists until it turns matte and dry.</p></div>
+    <div><svg viewBox="0 0 56 56"><circle cx="28" cy="9" r="4"/><path d="M28 14v12M20 10l8 8 8-8M28 26l-5 10M28 26l5 10M14 50l4-10h20l4 10"/></svg><h3>Stunt</h3><p>Full grip through every full-out, with nothing left on the mat afterwards.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="faq" style="padding-top:0"><div class="wrap faq">
+  <h2>Questions</h2>
+  <div id="qa"></div>
+</div></section>
+
+<section class="band join" id="join"><div class="wrap">
+  <div>
+    <h2>Be first on the mat<i></i></h2>
+    <p class="lede">Join the waitlist for the first batch. Coaches get first word on team pricing.</p>
+  </div>
+  <form id="f">
+    <input type="email" id="em" placeholder="Email address" aria-label="Email address" required>
+    <select id="role" aria-label="Your position"><option>Base</option><option>Backspot</option><option>Flyer</option><option>Coach</option><option>Parent</option></select>
+    <button class="btn pop" type="submit">Join the waitlist<span class="ar">→</span></button>
+    <p id="msg" role="status"></p>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <a class="logo" href="#top">Zero Drop</a>
+  <ul><li><a href="#product">The chalk</a></li><li><a href="#compare">Why it's different</a></li><li><a href="#faq">FAQ</a></li><li><a href="#join">Waitlist</a></li></ul>
+  <span>Concept preview. Zero Drop is a working name.</span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+const framed=window.self!==window.top;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// colorways: cap colour, accent for light and dark pages
+const CW=[
+ ['Glacier','#a9c1de','#2c5d99','#a9c1de'],
+ ['Onyx','#232428','#111214','#c9cbce'],
+ ['Rose quartz','#e6c2bf','#9a4d47','#e6c2bf'],
+ ['Sage','#b8c6b2','#4a6a4d','#b8c6b2'],
+ ['Sand','#dcc9a6','#7f6431','#dcc9a6']
+];
+$('sw').innerHTML=CW.map(([n,c],i)=>`<label title="${n}"><input type="radio" name="cw" id="cw${i}" value="${i}"${i?'':' checked'} aria-label="${n}"><span style="background:${c}"></span></label>`).join('')+'<p class="swn" id="swn" style="width:100%"></p>';
+function colorway(i){const [n,c,a,d]=CW[i];root.style.setProperty('--cap',c);root.style.setProperty('--acc',`light-dark(${a},${d})`);$('swn').textContent=n;$('tag').textContent=n}
+const bump=()=>{const b=$('bt');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')};
+$('sw').addEventListener('change',e=>{colorway(+e.target.value);bump()});
+const W=['For bases','For backspots','For flyers','No dust on the mat','No prints on your uniform','Grip through every full-out'];$('mq').innerHTML=[0,1].map(()=>W.map(w=>`<span>${w}</span>`).join('')).join('');
+colorway(0);
+
+// packs
+const LAY={
+ 1:{vb:'0 0 300 440',w:'62%',p:[[0,0,1]]},
+ 4:{vb:'-30 0 580 480',w:'86%',p:[[-10,0,.82],[130,0,.82],[270,0,.82],[118,90,.95]]},
+ t:{vb:'-40 0 620 500',w:'92%',p:[[-32,0,.72],[108,0,.72],[248,0,.72],[388,0,.72],[0,90,.95],[140,90,.95],[280,90,.95]]}
+};
+const bl=$('bl'),bt=$('bt'),cnt=$('cnt'),ath=$('ath');
+function pack(){
+ const v=document.querySelector('input[name=pack]:checked').value;
+ const n=Math.max(2,Math.min(60,parseInt(ath.value)||20));
+ const L=LAY[v],k=v==='t'?n:+v;
+ bt.setAttribute('viewBox',L.vb);bt.style.width=L.w;
+ bl.innerHTML=L.p.map(([x,y,s])=>`<ellipse cx="${x+150*s}" cy="${y+418*s}" rx="${84*s}" ry="${9*s}" fill="#000" opacity=".12"/><use href="#b1" transform="translate(${x} ${y}) scale(${s})"/>`).join('');
+ bt.setAttribute('aria-label',k===1?'One Zero Drop bottle':`${k} Zero Drop bottles`);
+ cnt.hidden=k<5;cnt.textContent='×'+k;
+ $('tq').textContent=n+' bottles';
+ const name=v==='1'?'Single bottle':v==='4'?'Stunt group':'Whole team';
+ $('sum').textContent=`${name}: ${k} bottle${k>1?'s':''}`+(v==='t'?` for ${n} athletes`:'');
+}
+$('packs').addEventListener('change',()=>{pack();bump()});
+ath.addEventListener('input',()=>{$('pk3').checked=true;pack()});
+pack();
+
+$('rows').innerHTML=[
+ ['Dries to','A layer of loose white powder','A thin matte film on the skin'],
+ ['Leaves behind','Prints on mats, black uniforms and white shoes','Nothing, ideally'],
+ ['On your flyer','Dust on shoes and ankles','Clean hand-holds'],
+ ['Reapply','Between sections','Once per routine']
+].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+$('qa').innerHTML=[
+ ['When can I buy it?','The formula is still in development. Join the waitlist and you will hear first when the first batch is ready.'],
+ ['How is it different from regular liquid chalk?','Regular liquid chalk dries to a loose powder that flakes off onto mats, uniforms and teammates. Zero Drop is being designed to dry into your skin and stay there.'],
+ ['Is it only for bases?','No. Bases and backspots need grip on wrists and feet, and flyers need confident hand-holds in stunts and pyramids. It is made for the whole stunt group.'],
+ ['Can my gym order for the whole team?','Yes. Choose Whole team and enter how many athletes you have, one bottle each. Pick Coach on the waitlist and we will reach out about gym pricing.'],
+ ['Will the colorways be real?','They are concepts for now. Tell us which one you would pick when you join the waitlist.'],
+ ['Is Zero Drop the final name?','Not yet. It is a working name while the product takes shape.']
+].map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+$('f').addEventListener('submit',e=>{e.preventDefault();$('msg').textContent=`Thanks. This is a preview, so nothing was sent yet, but ${$('role').value.toLowerCase()}s are exactly who this is for.`;$('f').reset()});
+
+const nav=$('nav');const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// Hero: still artwork where video can't play (Claude preview, reduced motion)
+const bgv=$('bgv');
+const still=()=>{bgv.innerHTML=`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="hl" cx="50%" cy="28%" r="70%"><stop offset="0" stop-color="#3a3e46"/><stop offset=".55" stop-color="#16181c"/><stop offset="1" stop-color="#0b0c0e"/></radialGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1d21"/><stop offset="1" stop-color="#0b0c0e"/></linearGradient></defs><rect width="1600" height="900" fill="url(#hl)"/><path d="M0 700 L1600 640 L1600 900 L0 900Z" fill="url(#fl)"/><ellipse cx="1300" cy="700" rx="260" ry="22" fill="#000" opacity=".45"/><g fill="none" stroke="#e9eaec" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".4" transform="translate(220 0)"><circle cx="1080" cy="168" r="20"/><path d="M1080 190v88M1080 205l-30-50M1080 205l34-46M1080 278l-8 70M1080 278l10 70"/><circle cx="1010" cy="430" r="20"/><circle cx="1150" cy="430" r="20"/><path d="M1010 452v110M1150 452v110M1010 470l50-118M1150 470l-58-118M1010 562l-30 120M1010 562l22 120M1150 562l-22 120M1150 562l30 120"/><circle cx="1080" cy="470" r="20"/><path d="M1080 492v100M1080 510l-46-40M1080 510l48-40M1080 592l-18 92M1080 592l20 92"/></g></svg>`};
+// Hero video: one full-screen player that cuts through short wide partner stunt clips from YouTube
+// (start/stop times, nothing downloaded). Same setup as the first site. Swap in your own clips via OWN.
+const SRCV={a:{id:'ucIttR7_RI8',t:'wide'},b:{id:'w2i73q2_RbA',t:'wide'},c:{id:'et5Dd0WHZo4',t:'wide'}};
+const CUTS=[['a',25,6],['c',32,5],['b',16,4],['a',37,4],['c',40,5],['b',32,5],['a',44,5],['c',47,4],['b',51,4],['a',53,4],['c',56,6],['c',26,3]];
+const LEN=6,OWN=[];
+const fit=()=>{const W=bgv.clientWidth,H=bgv.clientHeight;bgv.querySelectorAll('.pl').forEach(p=>{const f=p.querySelector('iframe');if(!f)return;const tall=p.dataset.t==='tall';
+ // wide clips are never cropped: the whole 16:9 frame always fits inside the hero
+ let Hf,Wf,top;if(tall){Hf=Math.max(H,W*16/9);Wf=Hf*16/9;top=(H-Hf)*0.42}else{Hf=Math.min(H,W*9/16);Wf=Hf*16/9;top=Math.min((H-Hf)/2,68)}
+ f.style.width=Wf+'px';f.style.height=Hf+'px';f.style.left=(W-Wf)/2+'px';f.style.top=top+'px'})};
+const rob=new ResizeObserver(fit);rob.observe(bgv);
+if(framed||reduce){still()}
+else if(OWN.length){let k=0;const v=document.createElement('video');Object.assign(v,{muted:true,autoplay:true,playsInline:true,src:OWN[0]});v.className='own';v.onended=()=>{k=(k+1)%OWN.length;v.src=OWN[k];v.play()};bgv.appendChild(v)}
+else{
+ still();
+ const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+ window.onYouTubeIframeAPIReady=()=>{
+  const keys=Object.keys(SRCV),P={},D={},started={},bad={};let k=0,cur=null,ready=0;
+  setTimeout(()=>go(),5000); // the still drawing stays underneath if no clip ever plays
+  const vars={autoplay:1,mute:1,controls:0,disablekb:1,playsinline:1,rel:0,iv_load_policy:3,cc_load_policy:0};
+  const nextOf=(key,from)=>{for(let j=1;j<=CUTS.length;j++){const c=CUTS[(from+j)%CUTS.length];if(c[0]===key)return c[1]}};
+  keys.forEach(key=>{const v=SRCV[key],d=document.createElement('div');d.className='pl';d.dataset.t=v.t;const slot=document.createElement('div');d.appendChild(slot);bgv.appendChild(d);D[key]=d;
+   P[key]=new YT.Player(slot,{videoId:v.id,host:'https://www.youtube-nocookie.com',playerVars:{...vars,start:CUTS.find(c=>c[0]===key)[1]},events:{onError:()=>{bad[key]=1},onReady:e=>{e.target.mute();try{e.target.unloadModule('captions')}catch(_){};fit();if(++ready===keys.length)go()}}})});
+  const usable=key=>!bad[key]&&(key===cur||started[key]&&[1,2,3].includes(P[key].getPlayerState()));
+  function show(i){const [key,st]=CUTS[i];const p=P[key];p.seekTo(st,true);p.playVideo();
+   if(cur!==key){if(cur)D[cur].classList.remove('on');D[key].classList.add('on');const old=cur;cur=key;if(old)setTimeout(()=>{if(old!==cur){P[old].seekTo(nextOf(old,k),true);P[old].pauseVideo()}},600)}k=i}
+  function go(){if(go.on)return;go.on=1;
+   setInterval(()=>{
+    keys.forEach(x=>{if(x===cur||bad[x]||!P[x].getPlayerState)return;const s=P[x].getPlayerState();if(!started[x]){if(s===1){started[x]=1;P[x].seekTo(nextOf(x,k),true);P[x].pauseVideo()}else if(s!==3)P[x].playVideo()}});
+    if(cur===null){const f=CUTS.findIndex(c=>started[c[0]]);if(f>=0)show(f);return}
+    const p=P[cur],st=p.getPlayerState();if(st===2||st===5||st===-1)p.playVideo();
+    if(st===0||(st===1&&p.getCurrentTime()>=CUTS[k][1]+(CUTS[k][2]||LEN))){for(let j=1;j<=CUTS.length;j++){const n=(k+j)%CUTS.length;if(usable(CUTS[n][0])){show(n);break}}}
+   },250);
+  }
+ };
+}
+}
+</script>
+</body>
+</html>
