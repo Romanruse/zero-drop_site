@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zero Drop cheer chalk</title>
+<meta name="claude:search" content="A dynamic website concept for a no-mess liquid chalk brand made for all star cheerleaders. It has a hero set over a collage of 25 six-second cheer stunt clips with drifting chalk dust, a filterable reel of partner stunts, group stunts and full Worlds routines, an interactive mess test that compares regular liquid chalk with a no-spread formula, and a waitlist form. Bold cobalt, white and coral sports-brand look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070b3d);--ink:light-dark(#0b1030,#f3f4ff);--soft:light-dark(#eef0ff,#10165a);--blue:#1f2dff;--deep:#0a1170;--hot:#ff3d2e;--chalk:#f7f7f2;--mute:light-dark(#4a4f75,#b9bdf0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,5vw,52px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-family:Anton,sans-serif;font-size:26px;letter-spacing:.5px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--hot)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;font-weight:600;opacity:.85}
+nav ul a:hover{opacity:1}
+.cta{background:var(--hot);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:800;text-decoration:none;display:inline-block;min-height:44px}
+.cta:hover{filter:brightness(1.08)}
+@media(max-width:720px){nav ul{display:none}nav .cta{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;background:var(--blue);color:#fff;overflow:hidden}
+#dust{position:absolute;inset:0;width:100%;height:100%}
+.collage{position:absolute;inset:-2px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;background:#050a4a}
+.tile{position:relative;transition:opacity .25s;overflow:hidden;container-type:size;background:#0a1170}
+.tile video,.tile iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(1.4);width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);border:0;object-fit:cover;pointer-events:none}
+.tile .sub{position:absolute;inset:0;animation:pan 9s ease-in-out infinite alternate}
+.tile .sub svg{position:absolute;left:50%;bottom:4%;height:88%;transform:translateX(-50%)}
+.tile .fl{animation:toss 2.6s cubic-bezier(.3,0,.3,1) infinite}
+@keyframes pan{to{transform:scale(1.12) translateX(-3%)}}
+@keyframes toss{0%,100%{transform:translateY(0)}35%{transform:translateY(-26px)}60%{transform:translateY(-22px)}}
+.tint{position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,17,112,.9) 0%,rgba(10,17,112,.7) 45%,rgba(31,45,255,.45) 100%)}
+@media(max-width:760px){.collage{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}.tint{background:rgba(10,17,112,.78)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;min-height:min(86vh,720px);padding-block:56px}
+.hero h1{font-size:clamp(48px,8vw,104px);text-transform:uppercase}
+.hero h1 span{color:var(--chalk);-webkit-text-stroke:0;display:block}
+.hero p{font-size:18px;max-width:30em;margin:20px 0 28px;color:#e6e8ff}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.ghost{color:#fff;font-weight:700;text-decoration:none;border-bottom:2px solid #fff;padding:10px 2px}
+.bottle{width:100%;max-width:400px;justify-self:center;filter:drop-shadow(0 30px 40px rgba(0,0,30,.45));animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(2deg)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;min-height:0}.bottle{max-width:240px;order:-1}}
+
+/* marquee */
+.marq{background:var(--hot);color:#fff;overflow:hidden;white-space:nowrap;font-family:Anton,sans-serif;font-size:26px;padding:12px 0}
+.marq div{display:inline-block;animation:slide 28s linear infinite}
+.marq b{font-weight:400;margin:0 22px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:clamp(56px,8vw,96px) 0}
+.lede{color:var(--mute);max-width:42em;font-size:17px;margin:14px 0 0}
+
+/* reel */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+.tabs button{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.card{position:relative;border:0;padding:0;text-align:left;background:var(--deep);color:#fff;border-radius:18px;overflow:hidden;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:0 10px 30px rgba(10,17,112,.18)}
+.card:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 22px 44px rgba(10,17,112,.32)}
+.card .art{position:absolute;inset:0;background-size:cover;background-position:center}
+.card svg{position:absolute;inset:8% 10% 30%;width:80%;height:62%;transition:transform .5s}
+.card:hover svg{transform:translateY(-10px) scale(1.04)}
+.card .meta{position:relative;padding:20px;background:linear-gradient(transparent,rgba(5,8,50,.92) 40%)}
+.card .tag{display:inline-block;background:var(--hot);color:#fff;font-size:13px;font-weight:800;border-radius:6px;padding:3px 9px;margin-bottom:10px}
+.card h3{font-size:26px}
+.card small{display:block;opacity:.8;font-size:14px;margin-top:6px}
+.play{position:absolute;top:18px;right:18px;width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .3s}
+.card:hover .play{transform:scale(1.12)}
+.play::before{content:"";border-left:16px solid var(--hot);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+
+/* modal */
+dialog{border:0;padding:0;background:#000;width:min(960px,94vw);border-radius:16px;overflow:hidden;color:#fff}
+dialog::backdrop{background:rgba(3,5,40,.82)}
+dialog .frame{aspect-ratio:16/9;width:100%}
+dialog iframe{width:100%;height:100%;border:0;display:block}
+dialog .bar{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px;background:var(--deep)}
+dialog .bar button{background:#fff;color:var(--deep);border:0;border-radius:999px;padding:10px 16px;font-weight:800;min-height:44px}
+
+/* mess test */
+.mess{background:var(--soft)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
+.pad{position:relative;border-radius:18px;overflow:hidden;background:#1a1d2e;touch-action:none;aspect-ratio:4/3;cursor:crosshair}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.pad .lbl{position:absolute;left:16px;top:14px;color:#fff;font-weight:800;font-size:15px;pointer-events:none}
+.pad .pct{position:absolute;right:16px;bottom:12px;font-family:Anton,sans-serif;font-size:42px;color:#fff;pointer-events:none}
+.pad .pct small{font-family:Archivo,sans-serif;font-size:13px;display:block;text-align:right;opacity:.8}
+.pad.ours .lbl{color:#fff}.pad.ours{background:var(--blue)}
+.reset{margin-top:16px;background:transparent;border:2px solid var(--ink);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px}
+@media(max-width:640px){.duo{grid-template-columns:1fr}}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.feat div{border-top:4px solid var(--blue);padding-top:18px}
+.feat h3{font-size:30px;margin-bottom:8px}
+.feat p{margin:0;color:var(--mute)}
+@media(max-width:760px){.feat{grid-template-columns:1fr}}
+
+/* join */
+.join{background:var(--deep);color:#fff}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input,select{font:inherit;font-size:16px;padding:12px 16px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;min-height:48px;flex:1 1 200px}
+select option{color:#000}
+#msg{margin-top:14px;font-weight:700;min-height:1.5em}
+@media(max-width:760px){.join .wrap{grid-template-columns:1fr}}
+footer{background:#03062a;color:#b9bdf0;font-size:14px;padding:36px 0}
+footer a{color:#fff}
+
+.rev{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.rev.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>ZERO DROP</a>
+  <ul><li><a href="#reel">Stunt reel</a></li><li><a href="#mess">Mess test</a></li><li><a href="#why">Formula</a></li></ul>
+  <a class="cta" href="#join">Join the drop</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="collage" id="collage" aria-hidden="true"></div>
+  <div class="tint" aria-hidden="true"></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <h1>Grip that stays<span>on your hands.</span></h1>
+      <p>Liquid chalk made for all star cheer. Locks your grip for the whole routine, then stays put instead of ending up on the mat, your uniform and your flyer's shoes.</p>
+      <div class="row"><a class="cta" href="#join">Get early access</a><a class="ghost" href="#mess">Try the mess test</a></div>
+    </div>
+    <svg class="bottle" viewBox="0 0 300 420" role="img" aria-label="Zero Drop liquid chalk bottle">
+      <rect x="112" y="18" width="76" height="46" rx="10" fill="#ff3d2e"/>
+      <rect x="122" y="60" width="56" height="26" fill="#d92a1d"/>
+      <path d="M70 120q0-34 34-34h92q34 0 34 34v250q0 30-30 30H100q-30 0-30-30z" fill="#f7f7f2"/>
+      <rect x="70" y="170" width="160" height="150" fill="#0a1170"/>
+      <text x="150" y="232" text-anchor="middle" font-family="Anton,Impact" font-size="44" fill="#fff">ZERO</text>
+      <text x="150" y="278" text-anchor="middle" font-family="Anton,Impact" font-size="44" fill="#ff3d2e">DROP</text>
+      <text x="150" y="304" text-anchor="middle" font-family="Archivo,Arial" font-weight="700" font-size="12" fill="#c9ccff">NO-MESS LIQUID CHALK</text>
+      <text x="150" y="356" text-anchor="middle" font-family="Archivo,Arial" font-size="12" fill="#0a1170">MADE FOR CHEER · 50 ML</text>
+    </svg>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<section id="reel"><div class="wrap">
+  <h2 class="rev">The stunts this grip is built for</h2>
+  <p class="lede rev">Partner stunts, elite stunt groups, and full Worlds routines from the teams that set the bar. Tap any clip to watch.</p>
+  <div class="tabs" role="group" aria-label="Filter videos" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Videos belong to the gyms and creators who posted them and play from YouTube. Working name and product details on this page are a concept mock-up.</p>
+</div></section>
+
+<dialog id="dlg"><div class="frame" id="frame"></div><div class="bar"><span id="dt"></span><button id="close">Close</button></div></dialog>
+
+<section class="mess" id="mess"><div class="wrap">
+  <h2 class="rev">The mess test</h2>
+  <p class="lede rev">Drag your finger or mouse across both pads, like hands coming off a base's wrists. Regular liquid chalk dries to loose powder that flakes and spreads. Zero Drop is designed to dry into the skin and stay there.</p>
+  <div class="duo">
+    <div class="pad" id="padA"><canvas></canvas><span class="lbl">Regular liquid chalk</span><span class="pct"><b>0%</b><small>mat covered</small></span></div>
+    <div class="pad ours" id="padB"><canvas></canvas><span class="lbl">Zero Drop</span><span class="pct"><b>0%</b><small>mat covered</small></span></div>
+  </div>
+  <button class="reset" id="reset">Wipe the mats</button>
+  <p class="note">An animation of the idea, not lab data. Real side-by-side testing comes once there's a formula.</p>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2 class="rev">What the formula has to do</h2>
+  <div class="feat">
+    <div class="rev"><h3>Locks in fast</h3><p>Dries before the warm-up mat so you're not standing around blowing on your hands while the team is already in formation.</p></div>
+    <div class="rev"><h3>Stays on skin</h3><p>Binds to your palms instead of drying to loose powder, so it doesn't dust the mat, black uniforms or white shoes.</p></div>
+    <div class="rev"><h3>Lasts the routine</h3><p>Two and a half minutes of stunts, tumbling and pyramid without a reapply, then washes off with soap and water.</p></div>
+  </div>
+</div></section>
+
+<section class="join" id="join"><div class="wrap">
+  <div><h2>Be first on the mat</h2><p class="lede" style="color:#c9ccff">Join the list for the first batch and the team-pack pricing for gyms.</p></div>
+  <div>
+    <form id="f"><input type="email" id="em" placeholder="Your email" required aria-label="Email"><select id="pos" aria-label="Your position"><option>Base</option><option>Backspot</option><option>Flyer</option><option>Coach</option><option>Parent</option></select><button class="cta" type="submit">Join</button></form>
+    <div id="msg" role="status"></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Zero Drop is a working name. Video credits: each clip links to its original YouTube upload and its owner. <span id="credits"></span></p>
+</div></footer>
+
+<script>
+{
+const V=[
+ {id:'dYhbvdkinPI',t:'3 minutes of partner stunts',s:'Highlight reel',c:'partner'},
+ {id:'2UOIrb66pKI',t:'Maddy & Jordan',s:'Cheer Extreme partner stunt',c:'partner'},
+ {id:'_TuCtv-FlKE',t:'Elite stunt sequence',s:'NIU coed cheer',c:'partner'},
+ {id:'itRGlv1ih8c',t:'Lady Jags stunt season',s:'Top Gun All Stars',c:'group'},
+ {id:'ex64JxFlhtE',t:'Senior Elite stunts & pyramids',s:'Cheer Extreme, 2010 to 2023',c:'group'},
+ {id:'hrhE28O7IAM',t:'Senior Elite 26-27 pyramid',s:'Cheer Extreme',c:'group'},
+ {id:'_ta6zASObDQ',t:'Panthers',s:'Cheer Athletics · L6 Senior Large · Worlds 2025',c:'routine'},
+ {id:'p76KHRIuBAY',t:'Steel',s:'Stingray Allstars · L6 Senior Large Coed · Worlds 2025',c:'routine'},
+ {id:'Ji78Yj3faOM',t:'Lady Jags',s:'Top Gun All Stars · L6 Senior Medium · Worlds 2025',c:'routine'}
+];
+const CAT={all:'All',partner:'Partner stunts',group:'Group stunts & pyramids',routine:'Full Worlds routines'};
+const LBL={partner:'Partner',group:'Group',routine:'Full routine'};
+const framed=window.self!==window.top;
+const fig=c=>{
+ const p=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><circle cx="0" cy="-58" r="11" fill="#fff" stroke="none"/><path d="M0-46v40M0-6l-14 36M0-6l14 36M0-38l-20 12M0-38l20 12"/></g>`;
+ const fly=(x,y)=>`<g class="fl"><g transform="translate(${x} ${y})" stroke="#ff3d2e" stroke-width="6" stroke-linecap="round" fill="none"><circle cx="0" cy="-58" r="11" fill="#ff3d2e" stroke="none"/><path d="M0-46v40M0-6l0 36M0-6l18-22M0-38l-18-22M0-38l18-22"/></g></g>`;
+ if(c==='partner')return `<svg viewBox="0 0 200 240">${p(100,230)}<path d="M80 178l20-6 20 6" stroke="#fff" stroke-width="6" stroke-linecap="round"/>${fly(100,160)}</svg>`;
+ if(c==='group')return `<svg viewBox="0 0 200 240">${p(70,230,.9)}${p(130,230,.9)}${p(100,236,.7)}${fly(100,160)}</svg>`;
+ return `<svg viewBox="0 0 200 240">${p(30,230,.7)}${p(70,230,.7)}${p(130,230,.7)}${p(170,230,.7)}${fly(50,170)}${fly(150,170)}${fly(100,120)}</svg>`;
+};
+const bg=['#1f2dff','#0a1170','#2b1fb8','#1236d9'];
+let cur='all';
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid');
+tabs.innerHTML=Object.entries(CAT).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===cur}">${v}</button>`).join('');
+function render(){
+ grid.innerHTML=V.filter(v=>cur==='all'||v.c===cur).map((v,i)=>{
+  const url='https://www.youtube.com/watch?v='+v.id;
+  const art=framed?`background:radial-gradient(circle at 50% 30%,${bg[(i+1)%4]},${bg[i%4]})`:`background-image:linear-gradient(rgba(10,17,112,.25),rgba(10,17,112,.25)),url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)`;
+  const inner=`<span class="art" style="${art}"></span>${framed?fig(v.c):''}<span class="play"></span><span class="meta"><span class="tag">${LBL[v.c]}</span><h3>${v.t}</h3><small>${v.s}</small></span>`;
+  return framed?`<a class="card rev in" href="${url}" target="_blank" rel="noopener">${inner}</a>`:`<button class="card rev in" data-id="${v.id}" data-t="${v.t}">${inner}</button>`;
+ }).join('');
+}
+render();
+tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
+const dlg=document.getElementById('dlg'),frame=document.getElementById('frame');
+grid.onclick=e=>{const b=e.target.closest('button.card');if(!b)return;frame.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;document.getElementById('dt').textContent=b.dataset.t;dlg.showModal()};
+const shut=()=>{dlg.close()};
+document.getElementById('close').onclick=shut;
+dlg.addEventListener('close',()=>frame.innerHTML='');
+dlg.onclick=e=>{if(e.target===dlg)shut()};
+document.getElementById('credits').innerHTML=V.map(v=>`<a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">${v.t}</a>`).join(' · ');
+
+document.getElementById('marq').innerHTML=Array(2).fill(['Hit zero','Full up','Kick double','Rewind','Tick tock','Stick it','No drops','No dust']).flat().map(w=>`<b>${w}</b>✦`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Hero video collage: 25 six-second cuts from one video, spread over 6 tiles.
+// Each tile plays a cut, then jumps to its next one, so all 25 show in turn.
+// Source: "Top 10 Best Stunts of 2026 - Voted by the Public (Worlds Teams)" by TheCheerBuzz.
+// The cuts play from YouTube (nothing is downloaded), so they only show on a real hosted site.
+// When your own team clips are ready, list them in OWN (e.g. 'hero/clip1.mp4') and they replace YouTube.
+const SRC='K_uxOuWVFQQ',LEN=6;
+const CUTS=[20,34,48,62,76,92,106,120,134,148,162,176,230,244,258,272,286,300,314,328,342,356,370,386,400];
+const OWN=[];
+const TILES=6,col=document.getElementById('collage'),cats=['partner','routine','group'];
+const tiles=Array.from({length:TILES},(_,i)=>{const t=document.createElement('div');t.className='tile';col.appendChild(t);return t});
+const standIn=(t,i)=>{t.innerHTML=`<div class="sub" style="background:radial-gradient(circle at 50% 35%,${bg[(i+1)%4]},${bg[i%4]});animation-delay:${-i*1.5}s">${fig(cats[i%3])}</div>`;t.querySelectorAll('.fl').forEach((f,j)=>f.style.animationDelay=-(i*.4+j*.3)+'s')};
+if(framed||reduce){tiles.forEach(standIn)}
+else if(OWN.length){tiles.forEach((t,i)=>{const list=OWN.filter((_,k)=>k%TILES===i);if(!list.length)return standIn(t,i);let k=0;const v=document.createElement('video');Object.assign(v,{muted:true,autoplay:true,playsInline:true,src:list[0]});v.onended=()=>{k=(k+1)%list.length;v.src=list[k];v.play()};t.appendChild(v)})}
+else{
+ const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+ window.onYouTubeIframeAPIReady=()=>tiles.forEach((t,i)=>{
+  const list=CUTS.filter((_,k)=>k%TILES===i);let k=0;
+  const slot=document.createElement('div');t.appendChild(slot);
+  const pl=new YT.Player(slot,{videoId:SRC,host:'https://www.youtube-nocookie.com',playerVars:{autoplay:1,mute:1,controls:0,disablekb:1,playsinline:1,rel:0,iv_load_policy:3,cc_load_policy:0,start:list[0]},
+   events:{onReady:e=>{e.target.mute();try{e.target.unloadModule('captions')}catch(_){};e.target.seekTo(list[0],true);e.target.playVideo()},
+    onStateChange:e=>{if(e.data===YT.PlayerState.ENDED){e.target.seekTo(list[k],true);e.target.playVideo()}}}});
+  const f=pl.getIframe?pl.getIframe():null;if(f)f.tabIndex=-1;
+  setInterval(()=>{if(!pl.getPlayerState)return;const st=pl.getPlayerState();if(st===2||st===5||st===0||st===-1){pl.mute();pl.playVideo();return}if(st!==1)return;const now=pl.getCurrentTime();if(now>=list[k]+LEN||now<list[k]-2){k=(k+1)%list.length;t.style.opacity=.35;pl.seekTo(list[k],true);setTimeout(()=>t.style.opacity=1,250)}},250);
+ });
+}
+
+// hero chalk dust
+const dc=document.getElementById('dust'),dx=dc.getContext('2d');
+let W,H,P=[],mx=-999,my=-999;
+function size(){W=dc.width=dc.clientWidth;H=dc.height=dc.clientHeight;P=Array.from({length:Math.min(140,W/8|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.6,vx:(Math.random()-.5)*.3,vy:-Math.random()*.4-.1,a:Math.random()*.5+.15}))}
+const ro=new ResizeObserver(size);ro.observe(dc);
+dc.parentElement.addEventListener('pointermove',e=>{const r=dc.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+function tick(){dx.clearRect(0,0,W,H);for(const p of P){const ddx=p.x-mx,ddy=p.y-my,d=Math.hypot(ddx,ddy);if(d<110){p.vx+=ddx/d*.25;p.vy+=ddy/d*.25}p.vx*=.97;p.vy=p.vy*.97-.01;p.x+=p.vx;p.y+=p.vy;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}if(p.x<-5)p.x=W+5;if(p.x>W+5)p.x=-5;dx.globalAlpha=p.a;dx.fillStyle='#fff';dx.beginPath();dx.arc(p.x,p.y,p.r,0,7);dx.fill()}if(!reduce)requestAnimationFrame(tick)}
+tick();
+
+// mess test
+function pad(el,messy){
+ const c=el.querySelector('canvas'),x=c.getContext('2d',{willReadFrequently:true}),out=el.querySelector('b');
+ let dust=[],down=false,lx=0,ly=0;
+ const fit=()=>{c.width=c.clientWidth;c.height=c.clientHeight};
+ const r2=new ResizeObserver(fit);r2.observe(c);
+ const at=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ el.addEventListener('pointerdown',e=>{down=true;[lx,ly]=at(e);el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointerup',()=>down=false);
+ el.addEventListener('pointercancel',()=>down=false);
+ el.addEventListener('pointermove',e=>{
+  if(!down&&e.pointerType!=='mouse')return;
+  const [px,py]=at(e),sp=Math.min(40,Math.hypot(px-lx,py-ly));lx=px;ly=py;
+  if(!down&&!messy)return;
+  const n=messy?(down?10:3)+sp/3|0:(down?1:0);
+  for(let i=0;i<n;i++)dust.push({x:px+(Math.random()-.5)*20,y:py+(Math.random()-.5)*20,vx:(Math.random()-.5)*(messy?3:.3),vy:(Math.random()-.5)*(messy?3:.3),r:messy?Math.random()*3+1:2,life:messy?1e9:40});
+ });
+ el.wipe=()=>{dust=[];x.clearRect(0,0,c.width,c.height);out.textContent='0%'};
+ let f=0;
+ (function loop(){
+  for(const d of dust){if(d.life<1e9){d.life--;continue}d.x+=d.vx;d.y+=d.vy;d.vx*=.94;d.vy*=.94}
+  if(messy){x.fillStyle='rgba(247,247,242,.55)';for(const d of dust){if(Math.abs(d.vx)+Math.abs(d.vy)>.05){x.beginPath();x.arc(d.x,d.y,d.r,0,7);x.fill()}}}
+  else{x.clearRect(0,0,c.width,c.height);dust=dust.filter(d=>d.life>0);x.fillStyle='rgba(255,255,255,.35)';for(const d of dust){x.globalAlpha=d.life/40;x.beginPath();x.arc(d.x,d.y,d.r,0,7);x.fill()}x.globalAlpha=1}
+  if(messy&&dust.length>4000)dust=dust.filter(d=>Math.abs(d.vx)+Math.abs(d.vy)>.05);
+  if(++f%20===0&&c.width){const s=x.getImageData(0,0,c.width,c.height).data;let k=0,t=0;for(let i=3;i<s.length;i+=64){t++;if(s[i]>20)k++}out.textContent=(messy?Math.round(k/t*100):0)+'%'}
+  requestAnimationFrame(loop);
+ })();
+ return el;
+}
+const A=pad(document.getElementById('padA'),true),B=pad(document.getElementById('padB'),false);
+document.getElementById('reset').onclick=()=>{A.wipe();B.wipe()};
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+
+// waitlist (demo)
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('msg').textContent='Demo form: this mock-up isn’t connected to a mailing list yet, so nothing was saved.'};
+}
+</script>
+</body>
+</html>
