@@ -46,6 +46,9 @@ nav .cta{padding:10px 20px;min-height:44px}
 .bgv .pl{position:absolute;inset:0;opacity:0;transition:opacity .45s}
 .bgv .pl.on{opacity:1}
 .bgv iframe{position:absolute;border:0;pointer-events:none}
+.cut{position:absolute;inset:0;background:#050a4a;opacity:0;pointer-events:none}
+.cut.go{animation:cut .8s ease-out}
+@keyframes cut{0%,45%{opacity:1}100%{opacity:0}}
 .bgv .own{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tile .sub{position:absolute;inset:0;animation:pan 9s ease-in-out infinite alternate}
 .tile .sub svg{position:absolute;left:50%;bottom:4%;height:88%;transform:translateX(-50%)}
@@ -189,6 +192,7 @@ footer .fine{border-top:1px solid #1b2163;padding-top:20px;margin:0}
 
 <header class="hero" id="top">
   <div class="bgv" id="bgv" aria-hidden="true"></div>
+  <div class="cut" id="cut" aria-hidden="true"></div>
   <div class="tint" aria-hidden="true"></div>
   <canvas id="dust" aria-hidden="true"></canvas>
   <div class="wrap">
@@ -197,7 +201,7 @@ footer .fine{border-top:1px solid #1b2163;padding-top:20px;margin:0}
       <p>Liquid chalk made for all star cheer. Locks your grip for the whole routine, then stays put instead of ending up on the mat, your uniform and your flyer's shoes.</p>
       <div class="row"><a class="cta" href="#product">See the chalk</a><a class="ghost" href="#mess">Try the mess test</a></div>
     </div>
-    <div class="chip"><i></i>Partner stunts, NCA</div>
+    <div class="chip"><i></i><span id="chipt">Partner stunts, NCA</span></div>
   </div>
 </header>
 
@@ -415,7 +419,8 @@ const bgv=document.getElementById('bgv');
 const fit=()=>{const W=bgv.clientWidth,H=bgv.clientHeight;bgv.querySelectorAll('.pl').forEach(p=>{const f=p.querySelector('iframe');if(!f)return;const tall=p.dataset.t==='tall';
  // wide clips are never cropped: the whole 16:9 frame always fits inside the hero
  let Hf,Wf,top;if(tall){Hf=Math.max(H,W*16/9);Wf=Hf*16/9;top=(H-Hf)*0.42}else{Hf=Math.min(H,W*9/16);Wf=Hf*16/9;top=Math.min((H-Hf)/2,68)}
- f.style.width=Wf+'px';f.style.height=Hf+'px';f.style.left=(W-Wf)/2+'px';f.style.top=top+'px'})};
+ // extra player height above and below the video: YouTube's title bar and logo land there and are clipped away, the video itself is not
+ const pad=tall?0:Math.max(70,Hf*.12);f.style.width=Wf+'px';f.style.height=Hf+2*pad+'px';f.style.left=(W-Wf)/2+'px';f.style.top=top-pad+'px';f.style.clipPath=`inset(${pad}px 0 ${pad}px 0)`})};
 const rob=new ResizeObserver(fit);rob.observe(bgv);
 if(framed||reduce){const t=document.createElement('div');t.className='tile';t.style.cssText='position:absolute;inset:0';bgv.appendChild(t);standIn(t,1)}
 else if(OWN.length){let k=0;const v=document.createElement('video');Object.assign(v,{muted:true,autoplay:true,playsInline:true,src:OWN[0]});v.className='own';v.onended=()=>{k=(k+1)%OWN.length;v.src=OWN[k];v.play()};bgv.appendChild(v)}
@@ -425,14 +430,14 @@ else{
   // One player per source video, loaded once; each cut is a jump inside it.
   // Hidden players are left to play through any YouTube ad before they are used.
   const keys=Object.keys(SRCV),P={},D={},started={},bad={};
-  const fallback=()=>{if(cur!==null||bgv.querySelector('.tile'))return;const t=document.createElement('div');t.className='tile';t.style.cssText='position:absolute;inset:0';bgv.appendChild(t);standIn(t,1)};
-  setTimeout(()=>{if(cur===null)fallback()},12000);setTimeout(()=>go(),5000);let k=0,cur=null,ready=0;
+  const chipt=document.getElementById('chipt'),cutEl=document.getElementById('cut');chipt.textContent='Loading stunt clips…';
+  const fallback=()=>{if(cur===null)chipt.textContent='Clips unavailable right now'};setTimeout(()=>go(),5000);let k=0,cur=null,ready=0;
   const vars={autoplay:1,mute:1,controls:0,disablekb:1,playsinline:1,rel:0,iv_load_policy:3,cc_load_policy:0};
   const nextOf=(key,from)=>{for(let j=1;j<=CUTS.length;j++){const c=CUTS[(from+j)%CUTS.length];if(c[0]===key)return c[1]}};
   keys.forEach(key=>{const v=SRCV[key],d=document.createElement('div');d.className='pl';d.dataset.t=v.t;const slot=document.createElement('div');d.appendChild(slot);bgv.appendChild(d);D[key]=d;
    P[key]=new YT.Player(slot,{videoId:v.id,host:'https://www.youtube-nocookie.com',playerVars:{...vars,start:CUTS.find(c=>c[0]===key)[1]},events:{onError:()=>{bad[key]=1;if(keys.every(x=>bad[x]))fallback()},onReady:e=>{e.target.mute();try{e.target.unloadModule('captions')}catch(_){};fit();if(++ready===keys.length)go()}}})});
   const usable=key=>!bad[key]&&(key===cur||started[key]&&[1,2,3].includes(P[key].getPlayerState()));
-  function show(i){const tl=bgv.querySelector('.tile');if(tl)tl.remove();const [key,st]=CUTS[i];const p=P[key];p.seekTo(st,true);p.playVideo();
+  function show(i){chipt.textContent='Partner stunts, NCA';cutEl.classList.remove('go');void cutEl.offsetWidth;cutEl.classList.add('go');const [key,st]=CUTS[i];const p=P[key];p.seekTo(st,true);p.playVideo();
    if(cur!==key){if(cur)D[cur].classList.remove('on');D[key].classList.add('on');const old=cur;cur=key;if(old)setTimeout(()=>{if(old!==cur){P[old].seekTo(nextOf(old,k),true);P[old].pauseVideo()}},600)}k=i}
   function go(){if(go.on)return;go.on=1;
    setInterval(()=>{
