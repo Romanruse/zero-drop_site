@@ -465,13 +465,13 @@ stg.addEventListener('pointermove',e=>{if(reduce)return;const r=stg.getBoundingC
 stg.addEventListener('pointerleave',()=>{bt.style.translate='0 0';bt.style.rotate='0deg'});
 // mat test
 const M=[$('m1'),$('m2')].map(c=>({c,x:c.getContext('2d')}));let hit=new Set(),fade=[];
-function mat(m){const {c,x}=m;c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio;x.fillStyle='#3c5378';x.fillRect(0,0,c.width,c.height);x.strokeStyle='rgba(255,255,255,.05)';x.lineWidth=1;for(let i=0;i<c.width;i+=6*devicePixelRatio){x.beginPath();x.moveTo(i,0);x.lineTo(i,c.height);x.stroke()}x.strokeStyle='rgba(255,255,255,.12)';x.lineWidth=2*devicePixelRatio;x.beginPath();x.moveTo(c.width/2,0);x.lineTo(c.width/2,c.height);x.stroke()}
+function mat(m){const {c,x}=m;c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio;x.fillStyle='#3c5378';x.fillRect(0,0,c.width,c.height);x.strokeStyle='rgba(255,255,255,.05)';x.lineWidth=1;for(let i=0;i<c.width;i+=6*devicePixelRatio){x.beginPath();x.moveTo(i,0);x.lineTo(i,c.height);x.stroke()}}
 const clean=()=>{M.forEach(mat);hit.clear();$('c1').textContent='Clean so far'};
 const mro=new ResizeObserver(clean);mro.observe(M[0].c);
 function dust(u,v){const {c,x}=M[0],X=u*c.width,Y=v*c.height,d=devicePixelRatio;for(let i=0;i<26;i++){const a=Math.random()*6.3,r=Math.random()**1.6*26*d;x.globalAlpha=Math.random()*.5+.15;x.fillStyle='#f4f1ea';x.beginPath();x.arc(X+Math.cos(a)*r,Y+Math.sin(a)*r,Math.random()*2.2*d+.4,0,7);x.fill()}x.globalAlpha=1;
  hit.add((u*20|0)+'_'+(v*15|0));$('c1').textContent=Math.min(100,Math.round(hit.size/300*100))+'% of the mat dusted'}
 function glide(u,v){fade.push({u,v,t:1})}
-(function loop(){const m=M[1];if(fade.length){mat(m);fade.forEach(f=>{m.x.globalAlpha=f.t*.25;m.x.fillStyle='#fff';m.x.beginPath();m.x.arc(f.u*m.c.width,f.v*m.c.height,14*devicePixelRatio*f.t+2,0,7);m.x.fill();f.t-=.04});m.x.globalAlpha=1;fade=fade.filter(f=>f.t>0)}requestAnimationFrame(loop)})();
+(function loop(){const m=M[1];if(fade.length){mat(m);fade.forEach(f=>{m.x.globalAlpha=f.t*.25;m.x.fillStyle='#fff';m.x.beginPath();m.x.arc(f.u*m.c.width,f.v*m.c.height,14*devicePixelRatio*f.t+2,0,7);m.x.fill();f.t-=.04});m.x.globalAlpha=1;fade=fade.filter(f=>f.t>0);if(!fade.length)mat(m)}requestAnimationFrame(loop)})();
 M.forEach(m=>m.c.addEventListener('pointermove',e=>{const r=m.c.getBoundingClientRect(),u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;dust(u,v);glide(u,v)}));
 $('clr').addEventListener('click',clean);
 }
