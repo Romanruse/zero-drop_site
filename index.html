@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zero Drop cheer chalk</title>
-<meta name="claude:search" content="A sports product landing page concept for a no-mess liquid chalk made for all star cheerleaders. A full-screen hero cuts through short partner stunt clips, followed by a product panel where choosing a single bottle, stunt group or whole team pack (with an athlete count) changes how many bottles are shown, an interactive mess test comparing regular liquid chalk with a no-spread formula, how-to-use steps, a swipeable stunt video reel, FAQ and a waitlist form. Bold cobalt, white and coral athletic-brand look like a direct-to-consumer sports shop.">
+<meta name="claude:search" content="A sports product landing page concept for a no-mess liquid chalk made for all star cheerleaders. A full-width hero cuts through short, uncropped partner stunt action clips, followed by a product panel where choosing a single bottle, stunt group or whole team pack (with an athlete count) changes how many bottles are shown, an interactive mess test comparing regular liquid chalk with a no-spread formula, how-to-use steps, a swipeable stunt video reel, FAQ and a waitlist form. Bold cobalt, white and coral athletic-brand look like a direct-to-consumer sports shop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -31,7 +31,7 @@ section{padding:clamp(64px,9vw,112px) 0}
 nav{position:sticky;top:0;z-index:20;color:#fff;transition:background .3s,box-shadow .3s}
 nav.solid{background:var(--deep);box-shadow:0 6px 24px rgba(0,0,40,.25)}
 nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
-.logo{font-family:Anton,sans-serif;font-size:26px;letter-spacing:.5px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo{white-space:nowrap;font-family:Anton,sans-serif;font-size:26px;letter-spacing:.5px;text-decoration:none;display:flex;align-items:center;gap:8px}
 .logo i{display:inline-block;width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--hot)}
 nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
 nav ul a{text-decoration:none;font-weight:600;opacity:.85;padding:8px 0}
@@ -52,9 +52,9 @@ nav .cta{padding:10px 20px;min-height:44px}
 .tile .fl{animation:toss 2.6s cubic-bezier(.3,0,.3,1) infinite}
 @keyframes pan{to{transform:scale(1.12) translateX(-3%)}}
 @keyframes toss{0%,100%{transform:translateY(0)}35%{transform:translateY(-26px)}60%{transform:translateY(-22px)}}
-.tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,74,.55) 0%,rgba(5,10,74,0) 22%,rgba(5,10,74,0) 45%,rgba(5,10,74,.88) 100%),linear-gradient(90deg,rgba(10,17,112,.55),rgba(10,17,112,0) 65%)}
+.tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,74,.55) 0%,rgba(5,10,74,0) 22%,rgba(5,10,74,0) 45%,rgba(5,10,74,.88) 100%),linear-gradient(90deg,rgba(10,17,112,.35),rgba(10,17,112,0) 50%)}
 .hero .wrap{position:relative;width:100%;padding-top:140px;padding-bottom:clamp(40px,7vw,80px);display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
-.hero h1{font-size:clamp(56px,10vw,136px);text-transform:uppercase;max-width:11ch;letter-spacing:.5px}
+.hero h1{font-size:clamp(48px,7.5vw,112px);text-transform:uppercase;max-width:11ch;letter-spacing:.5px}
 .hero p{font-size:18px;max-width:30em;margin:18px 0 28px;color:#e6e8ff}
 .hero .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 .ghost{color:#fff;font-weight:700;text-decoration:none;border-bottom:2px solid #fff;padding:10px 2px}
@@ -412,7 +412,10 @@ const SRCV={a:{id:'ucIttR7_RI8',t:'wide'},b:{id:'w2i73q2_RbA',t:'wide'},c:{id:'e
 const CUTS=[['a',25,6],['c',32,5],['b',16,4],['a',37,4],['c',40,5],['b',32,5],['a',44,5],['c',47,4],['b',51,4],['a',53,4],['c',56,6],['c',26,3]];
 const LEN=6,OWN=[];
 const bgv=document.getElementById('bgv');
-const fit=()=>{const W=bgv.clientWidth,H=bgv.clientHeight;bgv.querySelectorAll('.pl').forEach(p=>{const f=p.querySelector('iframe');if(!f)return;const tall=p.dataset.t==='tall';let Hf=tall?Math.max(H,W*16/9):(H>W*9/16*1.25?W*9/16:Math.max(H,W*9/16))*1.04;const Wf=Hf*16/9;f.style.width=Wf+'px';f.style.height=Hf+'px';f.style.left=(W-Wf)/2+'px';f.style.top=(tall?(H-Hf)*0.42:(H-Hf)/2)+'px'})};
+const fit=()=>{const W=bgv.clientWidth,H=bgv.clientHeight;bgv.querySelectorAll('.pl').forEach(p=>{const f=p.querySelector('iframe');if(!f)return;const tall=p.dataset.t==='tall';
+ // wide clips are never cropped: the whole 16:9 frame always fits inside the hero
+ let Hf,Wf,top;if(tall){Hf=Math.max(H,W*16/9);Wf=Hf*16/9;top=(H-Hf)*0.42}else{Hf=Math.min(H,W*9/16);Wf=Hf*16/9;top=Math.min((H-Hf)/2,68)}
+ f.style.width=Wf+'px';f.style.height=Hf+'px';f.style.left=(W-Wf)/2+'px';f.style.top=top+'px'})};
 const rob=new ResizeObserver(fit);rob.observe(bgv);
 if(framed||reduce){const t=document.createElement('div');t.className='tile';t.style.cssText='position:absolute;inset:0';bgv.appendChild(t);standIn(t,1)}
 else if(OWN.length){let k=0;const v=document.createElement('video');Object.assign(v,{muted:true,autoplay:true,playsInline:true,src:OWN[0]});v.className='own';v.onended=()=>{k=(k+1)%OWN.length;v.src=OWN[k];v.play()};bgv.appendChild(v)}
@@ -421,17 +424,19 @@ else{
  window.onYouTubeIframeAPIReady=()=>{
   // One player per source video, loaded once; each cut is a jump inside it.
   // Hidden players are left to play through any YouTube ad before they are used.
-  const keys=Object.keys(SRCV),P={},D={},started={};let k=0,cur=null,ready=0;
+  const keys=Object.keys(SRCV),P={},D={},started={},bad={};
+  const fallback=()=>{if(cur!==null||bgv.querySelector('.tile'))return;const t=document.createElement('div');t.className='tile';t.style.cssText='position:absolute;inset:0';bgv.appendChild(t);standIn(t,1)};
+  setTimeout(()=>{if(cur===null)fallback()},12000);setTimeout(()=>go(),5000);let k=0,cur=null,ready=0;
   const vars={autoplay:1,mute:1,controls:0,disablekb:1,playsinline:1,rel:0,iv_load_policy:3,cc_load_policy:0};
   const nextOf=(key,from)=>{for(let j=1;j<=CUTS.length;j++){const c=CUTS[(from+j)%CUTS.length];if(c[0]===key)return c[1]}};
   keys.forEach(key=>{const v=SRCV[key],d=document.createElement('div');d.className='pl';d.dataset.t=v.t;const slot=document.createElement('div');d.appendChild(slot);bgv.appendChild(d);D[key]=d;
-   P[key]=new YT.Player(slot,{videoId:v.id,host:'https://www.youtube-nocookie.com',playerVars:{...vars,start:CUTS.find(c=>c[0]===key)[1]},events:{onReady:e=>{e.target.mute();try{e.target.unloadModule('captions')}catch(_){};fit();if(++ready===keys.length)go()}}})});
-  const usable=key=>key===cur||(started[key]&&[1,2,3].includes(P[key].getPlayerState()));
-  function show(i){const [key,st]=CUTS[i];const p=P[key];p.seekTo(st,true);p.playVideo();
+   P[key]=new YT.Player(slot,{videoId:v.id,host:'https://www.youtube-nocookie.com',playerVars:{...vars,start:CUTS.find(c=>c[0]===key)[1]},events:{onError:()=>{bad[key]=1;if(keys.every(x=>bad[x]))fallback()},onReady:e=>{e.target.mute();try{e.target.unloadModule('captions')}catch(_){};fit();if(++ready===keys.length)go()}}})});
+  const usable=key=>!bad[key]&&(key===cur||started[key]&&[1,2,3].includes(P[key].getPlayerState()));
+  function show(i){const tl=bgv.querySelector('.tile');if(tl)tl.remove();const [key,st]=CUTS[i];const p=P[key];p.seekTo(st,true);p.playVideo();
    if(cur!==key){if(cur)D[cur].classList.remove('on');D[key].classList.add('on');const old=cur;cur=key;if(old)setTimeout(()=>{if(old!==cur){P[old].seekTo(nextOf(old,k),true);P[old].pauseVideo()}},600)}k=i}
-  function go(){
+  function go(){if(go.on)return;go.on=1;
    setInterval(()=>{
-    keys.forEach(x=>{if(x===cur)return;const s=P[x].getPlayerState();if(!started[x]){if(s===1){started[x]=1;P[x].seekTo(nextOf(x,k),true);P[x].pauseVideo()}else if(s!==3)P[x].playVideo()}});
+    keys.forEach(x=>{if(x===cur||bad[x]||!P[x].getPlayerState)return;const s=P[x].getPlayerState();if(!started[x]){if(s===1){started[x]=1;P[x].seekTo(nextOf(x,k),true);P[x].pauseVideo()}else if(s!==3)P[x].playVideo()}});
     if(cur===null){const f=CUTS.findIndex(c=>started[c[0]]);if(f>=0)show(f);return}
     const p=P[cur],st=p.getPlayerState();if(st===2||st===5||st===-1)p.playVideo();
     if(st===0||(st===1&&p.getCurrentTime()>=CUTS[k][1]+(CUTS[k][2]||LEN))){for(let j=1;j<=CUTS.length;j++){const n=(k+j)%CUTS.length;if(usable(CUTS[n][0])){show(n);break}}}
