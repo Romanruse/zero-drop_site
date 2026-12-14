@@ -255,8 +255,8 @@ const bg2=bg;const cats=['partner','routine','group'];
 const standIn=(t,i)=>{t.innerHTML=`<div class="sub" style="background:radial-gradient(circle at 50% 35%,${bg[(i+1)%4]},${bg[i%4]})">${fig(cats[i%3])}</div>`};
 // Hero background: one big video that cuts through 25 six-second stunt clips
 // from partner and group stunt videos (no full routines). Clips play from YouTube
-// with start/stop times, so nothing is downloaded. Two players take turns so each
-// cut is loaded before it shows. t = 'tall' marks phone-shot (vertical) videos,
+// with start/stop times, so nothing is downloaded. One player per source video
+// is loaded once, and each cut is a jump inside it. t = 'tall' marks phone-shot (vertical) videos,
 // which are zoomed to fill the width. Swap in your own clips later via OWN.
 const SRCV={a:{id:'dYhbvdkinPI',t:'tall'},b:{id:'f-3kBCDULZ8',t:'tall'},c:{id:'et5Dd0WHZo4',t:'wide'}};
 const CUTS=[['a',8],['c',6],['b',15],['a',22],['b',59],['c',18],['a',36],['b',98],['a',50],['c',30],['b',162],['a',64],['b',207],['c',42],['a',80],['b',246],['a',96],['c',54],['b',295],['a',112],['c',66],['b',413],['a',140],['c',78],['a',160]];
@@ -269,19 +269,22 @@ else if(OWN.length){let k=0;const v=document.createElement('video');Object.assig
 else{
  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
  window.onYouTubeIframeAPIReady=()=>{
-  let k=0,cur=0,ready=0;const P=[],D=[];
-  const load=(i,cut)=>{const [src,st]=CUTS[cut],v=SRCV[src];D[i].dataset.t=v.t;P[i].loadVideoById({videoId:v.id,startSeconds:st,endSeconds:st+LEN+1});P[i].mute();fit()};
+  // one player per source video, loaded once; cuts jump between them with seekTo
+  const keys=Object.keys(SRCV),P={},D={};let k=0,cur=null,ready=0;
   const vars={autoplay:1,mute:1,controls:0,disablekb:1,playsinline:1,rel:0,iv_load_policy:3,cc_load_policy:0};
-  for(let i=0;i<2;i++){const d=document.createElement('div');d.className='pl'+(i?'':' on');const slot=document.createElement('div');d.appendChild(slot);bgv.appendChild(d);D.push(d);
-   const [src,st]=CUTS[i],v=SRCV[src];d.dataset.t=v.t;
-   P.push(new YT.Player(slot,{videoId:v.id,host:'https://www.youtube-nocookie.com',playerVars:{...vars,start:st,end:st+LEN+1},events:{onReady:e=>{e.target.mute();try{e.target.unloadModule('captions')}catch(_){};if(i===1)e.target.pauseVideo();fit();if(++ready===2)go()}}}))}
-  function go(){
-   setInterval(()=>{const p=P[cur];if(!p.getPlayerState)return;const stt=p.getPlayerState();if(stt===2||stt===5||stt===-1)p.playVideo();
-    const [,st]=CUTS[k];if(stt===0||(stt===1&&p.getCurrentTime()>=st+LEN)){
-     const nx=1-cur;P[nx].playVideo();D[nx].classList.add('on');D[cur].classList.remove('on');
-     const old=cur;cur=nx;k=(k+1)%CUTS.length;
-     setTimeout(()=>{load(old,(k+1)%CUTS.length);setTimeout(()=>P[old].pauseVideo(),900)},600)}
-    else{const o=P[1-cur];if(o.getPlayerState&&o.getPlayerState()===1&&o!==p)o.pauseVideo()}
+  const firstAt=key=>CUTS.find(c=>c[0]===key)[1];
+  keys.forEach(key=>{const v=SRCV[key],d=document.createElement('div');d.className='pl';d.dataset.t=v.t;const slot=document.createElement('div');d.appendChild(slot);bgv.appendChild(d);D[key]=d;
+   P[key]=new YT.Player(slot,{videoId:v.id,host:'https://www.youtube-nocookie.com',playerVars:{...vars,start:firstAt(key)},events:{onReady:e=>{e.target.mute();try{e.target.unloadModule('captions')}catch(_){};fit();if(++ready===keys.length)go()}}})});
+  const ok=p=>p.getPlayerState&&[1,2,3].includes(p.getPlayerState());
+  function show(i){const [key,st]=CUTS[i];const p=P[key];p.seekTo(st,true);p.playVideo();
+   if(cur!==key){if(cur)D[cur].classList.remove('on');D[key].classList.add('on');const old=cur;cur=key;if(old)setTimeout(()=>prep(old),600)}k=i;
+   const [nk,ns]=CUTS[(i+1)%CUTS.length];if(nk!==cur)prep(nk)}
+  function prep(key){const nxt=CUTS.slice(k+1).concat(CUTS).find(c=>c[0]===key);if(nxt&&key!==cur){P[key].seekTo(nxt[1],true);setTimeout(()=>{if(key!==cur)P[key].pauseVideo()},400)}}
+  function go(){keys.forEach(x=>{if(x!==CUTS[0][0])P[x].pauseVideo()});show(0);
+   setInterval(()=>{const p=P[cur],st=p.getPlayerState();if(st===2||st===5||st===-1)p.playVideo();
+    if(st===0||(st===1&&p.getCurrentTime()>=CUTS[k][1]+LEN)){const n=(k+1)%CUTS.length,np=P[CUTS[n][0]];
+     if(CUTS[n][0]===cur||ok(np))show(n);else{const alt=(n+1)%CUTS.length;if(CUTS[alt][0]===cur||ok(P[CUTS[alt][0]])){k=n;show(alt)}}}
+    keys.forEach(x=>{if(x!==cur&&P[x].getPlayerState&&P[x].getPlayerState()===1&&D[x].dataset.prepped)P[x].pauseVideo()});
    },250);
   }
  };
