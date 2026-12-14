@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zero Drop premium</title>
-<meta name="claude:search" content="A premium, minimal landing page concept for a no-mess liquid chalk made for all star cheerleaders. A full-screen hero cuts through short partner stunt clips, then a product section lets you pick a bottle colorway and a pack (single bottle, stunt group of four, or whole team with an athlete count) and see the bottles change. Also a comparison with regular liquid chalk, how-to steps, FAQ and a waitlist. Warm cream look with serif headlines, a slow word ticker, a spinning seal and small colour pops, like a luxury skincare or high-end sportswear shop.">
+<meta name="claude:search" content="A premium, minimal landing page concept for a no-mess liquid chalk made for all star cheerleaders. A full-screen hero cuts through short partner stunt clips, then a product section lets you pick a bottle colorway and a pack (single bottle, stunt group of four, or whole team with an athlete count) and see the bottles change. Also a comparison with regular liquid chalk, how-to steps, FAQ and a waitlist. Warm cream look with serif headlines, a slow word ticker, a spinning seal, small colour pops, scroll reveals and a mat you can dust with your mouse, like a luxury skincare or high-end sportswear shop.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -168,11 +168,26 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .steps div:hover svg{transform:rotate(-8deg) scale(1.06)}.steps svg{transition:transform .3s}
 .join .pop{background:var(--cap);border-color:var(--cap);color:#16140f}
 .join h2 i{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--cap);margin-left:.04em}
+.bar{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--cap);z-index:30}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.hero h1 span{display:inline-block;animation:rise 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.08s + .2s)}
+@keyframes rise{from{opacity:0;transform:translateY(40%)}}
+.state span{transition:opacity .3s}
+#bt{transition:width .4s,translate .3s ease-out,rotate .3s ease-out}
+.mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:40px 0 20px}
+.mats figure{margin:0}
+.mats canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:4px;touch-action:none;cursor:crosshair;background:#3c5378}
+.mats figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px;font-size:15px}
+.mats figcaption b{font-weight:500;color:var(--acc)}
+@media(max-width:600px){.mats{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.hero h1 span{animation:none}}
 @media(prefers-reduced-motion:reduce){.marq div,.seal{animation:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="bar" id="bar" aria-hidden="true"></div>
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#top">Zero Drop</a>
   <ul><li><a href="#product">The chalk</a></li><li><a href="#compare">Why it's different</a></li><li><a href="#use">How to use</a></li><li><a href="#faq">FAQ</a></li></ul>
@@ -184,7 +199,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="cut" id="cut" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <h1>Grip that leaves no trace.</h1>
+      <h1 id="h1">Grip that leaves no trace.</h1>
       <p>A liquid chalk made for all star cheer. It locks in your grip for the whole routine, then stays on your hands instead of the mat, your uniform or your flyer's shoes.</p>
       <div class="row"><a class="btn" href="#product">Explore the chalk<span class="ar">→</span></a><a class="btn line" href="#compare">Why it's different</a></div>
     </div>
@@ -260,6 +275,16 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <thead><tr><th></th><th>Regular liquid chalk</th><th>Zero Drop, by design</th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
+</div></section>
+
+<section class="band" id="try"><div class="wrap">
+  <h2>Run your hands across the mat</h2>
+  <p class="lede" style="margin-top:16px">Move your mouse or finger over either mat. The left one shows what regular liquid chalk leaves behind. The right one shows what Zero Drop is being designed to leave.</p>
+  <div class="mats">
+    <figure><canvas id="m1" aria-label="Mat with regular liquid chalk"></canvas><figcaption>Regular liquid chalk <b id="c1">Clean so far</b></figcaption></figure>
+    <figure><canvas id="m2" aria-label="Mat with Zero Drop"></canvas><figcaption>Zero Drop, by design <b>Still clean</b></figcaption></figure>
+  </div>
+  <button class="btn line" id="clr" type="button">Clean the mats</button>
 </div></section>
 
 <section class="band" id="use"><div class="wrap">
@@ -419,6 +444,36 @@ else{
   }
  };
 }
+
+// ---- motion ----
+document.documentElement.classList.add('js');
+const h1=$('h1');h1.innerHTML=h1.textContent.split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(' ');
+const st=document.querySelector('.state');
+const words=[];st.childNodes.forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const sp=document.createElement('span');sp.textContent=t;words.push(sp);f.append(sp)});n.replaceWith(f)}else words.push(n)});
+const rv=[...document.querySelectorAll('section h2,.prod>*,.pil div,.steps>div,#rows tr,details,.mats figure,.cmp .lede,.join form')];
+rv.forEach(e=>{e.classList.add('rv');const sib=[...e.parentNode.children].filter(x=>x.tagName===e.tagName);e.style.setProperty('--d',Math.min(sib.indexOf(e),5)*.08+'s')});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+rv.forEach(e=>io.observe(e));
+const bar=$('bar'),hw=document.querySelector('.hero .wrap');
+function frame(){const y=scrollY,H=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${H>0?y/H:0})`;
+ if(!reduce){hw.style.transform=`translateY(${Math.min(y,innerHeight)*.25}px)`;hw.style.opacity=Math.max(0,1-y/(innerHeight*.7))}
+ const r=st.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(innerHeight*.6)));words.forEach((w,i)=>w.style.opacity=i/words.length<p?1:.25)}
+addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});frame();
+// bottle follows the pointer a little
+const stg=document.querySelector('.stage');
+stg.addEventListener('pointermove',e=>{if(reduce)return;const r=stg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;bt.style.translate=`${x*18}px ${y*12}px`;bt.style.rotate=`${x*6}deg`});
+stg.addEventListener('pointerleave',()=>{bt.style.translate='0 0';bt.style.rotate='0deg'});
+// mat test
+const M=[$('m1'),$('m2')].map(c=>({c,x:c.getContext('2d')}));let hit=new Set(),fade=[];
+function mat(m){const {c,x}=m;c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio;x.fillStyle='#3c5378';x.fillRect(0,0,c.width,c.height);x.strokeStyle='rgba(255,255,255,.05)';x.lineWidth=1;for(let i=0;i<c.width;i+=6*devicePixelRatio){x.beginPath();x.moveTo(i,0);x.lineTo(i,c.height);x.stroke()}x.strokeStyle='rgba(255,255,255,.12)';x.lineWidth=2*devicePixelRatio;x.beginPath();x.moveTo(c.width/2,0);x.lineTo(c.width/2,c.height);x.stroke()}
+const clean=()=>{M.forEach(mat);hit.clear();$('c1').textContent='Clean so far'};
+const mro=new ResizeObserver(clean);mro.observe(M[0].c);
+function dust(u,v){const {c,x}=M[0],X=u*c.width,Y=v*c.height,d=devicePixelRatio;for(let i=0;i<26;i++){const a=Math.random()*6.3,r=Math.random()**1.6*26*d;x.globalAlpha=Math.random()*.5+.15;x.fillStyle='#f4f1ea';x.beginPath();x.arc(X+Math.cos(a)*r,Y+Math.sin(a)*r,Math.random()*2.2*d+.4,0,7);x.fill()}x.globalAlpha=1;
+ hit.add((u*20|0)+'_'+(v*15|0));$('c1').textContent=Math.min(100,Math.round(hit.size/300*100))+'% of the mat dusted'}
+function glide(u,v){fade.push({u,v,t:1})}
+(function loop(){const m=M[1];if(fade.length){mat(m);fade.forEach(f=>{m.x.globalAlpha=f.t*.25;m.x.fillStyle='#fff';m.x.beginPath();m.x.arc(f.u*m.c.width,f.v*m.c.height,14*devicePixelRatio*f.t+2,0,7);m.x.fill();f.t-=.04});m.x.globalAlpha=1;fade=fade.filter(f=>f.t>0)}requestAnimationFrame(loop)})();
+M.forEach(m=>m.c.addEventListener('pointermove',e=>{const r=m.c.getBoundingClientRect(),u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;dust(u,v);glide(u,v)}));
+$('clr').addEventListener('click',clean);
 }
 </script>
 </body>
