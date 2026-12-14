@@ -253,13 +253,14 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const bg2=bg;const cats=['partner','routine','group'];
 const standIn=(t,i)=>{t.innerHTML=`<div class="sub" style="background:radial-gradient(circle at 50% 35%,${bg[(i+1)%4]},${bg[i%4]})">${fig(cats[i%3])}</div>`};
-// Hero background: one big video that cuts through 17 six-second action clips
+// Hero background: one big video that cuts through 12 short action clips (6 seconds max)
 // from partner stunt videos, all filmed wide so the whole stunt stays in frame. Clips play from YouTube
 // with start/stop times, so nothing is downloaded. One player per source video
 // is loaded once, and each cut is a jump inside it. t = 'tall' marks phone-shot (vertical) videos,
 // which are zoomed to fill the width. Swap in your own clips later via OWN.
-const SRCV={a:{id:'ucIttR7_RI8',t:'wide'},b:{id:'w2i73q2_RbA',t:'wide'},c:{id:'et5Dd0WHZo4',t:'wide'},d:{id:'z6K5KXe75kM',t:'wide'}};
-const CUTS=[['c',28],['a',25],['b',16],['c',34],['a',31],['d',137],['c',40],['b',32],['a',37],['c',46],['d',145],['c',52],['a',43],['b',44],['c',58],['c',64],['c',70]];
+const SRCV={a:{id:'ucIttR7_RI8',t:'wide'},b:{id:'w2i73q2_RbA',t:'wide'},c:{id:'et5Dd0WHZo4',t:'wide'}};
+// [source, start second, length]: each window was checked frame by frame so the flyer is up the whole time
+const CUTS=[['a',25,6],['c',32,5],['b',16,4],['a',37,4],['c',40,5],['b',32,5],['a',44,5],['c',47,4],['b',51,4],['a',53,4],['c',56,6],['c',26,3]];
 const LEN=6,OWN=[];
 const bgv=document.getElementById('bgv');
 const fit=()=>{const W=bgv.clientWidth,H=bgv.clientHeight;bgv.querySelectorAll('.pl').forEach(p=>{const f=p.querySelector('iframe');if(!f)return;const tall=p.dataset.t==='tall';let Hf=tall?Math.max(H,W*16/9):(H>W*9/16*1.25?W*9/16:Math.max(H,W*9/16))*1.04;const Wf=Hf*16/9;f.style.width=Wf+'px';f.style.height=Hf+'px';f.style.left=(W-Wf)/2+'px';f.style.top=(tall?(H-Hf)*0.42:(H-Hf)/2)+'px'})};
@@ -284,7 +285,7 @@ else{
     keys.forEach(x=>{if(x===cur)return;const s=P[x].getPlayerState();if(!started[x]){if(s===1){started[x]=1;P[x].seekTo(nextOf(x,k),true);P[x].pauseVideo()}else if(s!==3)P[x].playVideo()}});
     if(cur===null){const f=CUTS.findIndex(c=>started[c[0]]);if(f>=0)show(f);return}
     const p=P[cur],st=p.getPlayerState();if(st===2||st===5||st===-1)p.playVideo();
-    if(st===0||(st===1&&p.getCurrentTime()>=CUTS[k][1]+LEN)){for(let j=1;j<=CUTS.length;j++){const n=(k+j)%CUTS.length;if(usable(CUTS[n][0])){show(n);break}}}
+    if(st===0||(st===1&&p.getCurrentTime()>=CUTS[k][1]+(CUTS[k][2]||LEN))){for(let j=1;j<=CUTS.length;j++){const n=(k+j)%CUTS.length;if(usable(CUTS[n][0])){show(n);break}}}
    },250);
   }
  };
