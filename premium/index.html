@@ -414,7 +414,8 @@ else{
   const fallback=()=>{if(cur===null)chipt.textContent='Clips unavailable right now'};setTimeout(()=>go(),5000);let k=0,cur=null,ready=0;
   const vars={autoplay:1,mute:1,controls:0,disablekb:1,playsinline:1,rel:0,iv_load_policy:3,cc_load_policy:0};
   const nextOf=(key,from)=>{for(let j=1;j<=CUTS.length;j++){const c=CUTS[(from+j)%CUTS.length];if(c[0]===key)return c[1]}};
-  keys.forEach(key=>{const v=SRCV[key],d=document.createElement('div');d.className='pl';d.dataset.t=v.t;const slot=document.createElement('div');d.appendChild(slot);bgv.appendChild(d);D[key]=d;
+  keys.forEach(key=>{const v=SRCV[key],d=document.createElement('div');d.className='pl';d.dataset.t=v.t;const slot=document.createElement('div');d.appendChild(slot);bgv.appendChild(d);D[key]=d;if(key===CUTS[0][0])d.classList.add('on'); // first player is visible right away, even while YouTube loads
+  
    P[key]=new YT.Player(slot,{videoId:v.id,host:'https://www.youtube-nocookie.com',playerVars:{...vars,start:CUTS.find(c=>c[0]===key)[1]},events:{onError:()=>{bad[key]=1;if(keys.every(x=>bad[x]))fallback()},onReady:e=>{e.target.mute();try{e.target.unloadModule('captions')}catch(_){};fit();if(++ready===keys.length)go()}}})});
   const usable=key=>!bad[key]&&(key===cur||started[key]&&[1,2,3].includes(P[key].getPlayerState()));
   // A new source only becomes visible once it is actually playing from its start point;
@@ -430,7 +431,7 @@ else{
   function show(i){chipt.textContent='Partner stunts, NCA';const [key,st]=CUTS[i];const p=P[key];
    if(!(pre&&pre.n===i))p.seekTo(Math.max(0,st-(cur===null||cur===key?0:PRE)),true);p.playVideo();pre=null;lastT=-1;
    if(cur===key){cutEl.classList.remove('go');void cutEl.offsetWidth;cutEl.classList.add('go')}
-   else{if(swapOld)finishSwap();const old=cur;cur=key;k=i;if(old===null){finishSwap()}else{swapOld=old;swapAt=Date.now()}}k=i}
+   else{if(swapOld)finishSwap();const old=cur;cur=key;k=i;if(old===null){keys.forEach(x=>{if(x!==key)D[x].classList.remove('on')});finishSwap()}else{swapOld=old;swapAt=Date.now()}}k=i}
   function go(){if(go.on)return;go.on=1;
    setInterval(()=>{
     keys.forEach(x=>{if(x===cur||x===swapOld||bad[x]||!P[x].getPlayerState)return;const s=P[x].getPlayerState();if(!started[x]){if(s===1){started[x]=1;P[x].seekTo(nextOf(x,k),true);P[x].pauseVideo()}else if(s!==3)P[x].playVideo()}else if(pre&&pre.key===x&&s!==1&&s!==3)P[x].playVideo()});
