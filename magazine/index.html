@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5efe4">
+<title>Zero Drop, the grip issue</title>
+<meta name="description" content="Magazine cover concept for a no-mess liquid chalk made for all star cheer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* One video layer is fixed behind everything. Cream pages scroll over it; the
+   .win sections are transparent, so they open back onto the same video. */
+:root{color-scheme:light;--paper:#f5efe4;--ink:#16140f;--mute:#625a4c;--line:#d5c8b1;--mat:#2340c4;--cap:#2340c4;
+--big:"Rozha One","Bodoni 72",Didot,Georgia,serif;--pad:max(4vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,fieldset{margin:0;padding:0;border:0}
+h1,h2,h3,.xl{font-family:var(--big);font-weight:400;letter-spacing:-.02em;line-height:.88;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mat);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--ink);color:var(--paper);border:0;border-radius:0;font:600 17px/1 "Instrument Sans",system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--mat);color:#fff}
+
+/* video layer */
+.bgv{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;overflow:hidden;background:#cdbd9d}
+.bgv .pl{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.bgv .pl.on{opacity:1}
+.bgv iframe{position:absolute;border:0;pointer-events:none}
+.bgv .own{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bgv svg{position:absolute;inset:0;width:100%;height:100%}
+.cut{position:fixed;inset:0;z-index:0;background:var(--paper);opacity:0;pointer-events:none}
+.cut.go{animation:cut .3s ease-out}
+@keyframes cut{0%,30%{opacity:.9}100%{opacity:0}}
+.page,.win,.cover{position:relative;z-index:1}
+.page{background:var(--paper)}
+
+/* cover */
+.cover{height:100vh;height:100svh;min-height:540px;color:var(--paper);overflow:hidden;pointer-events:none}
+.cover a{pointer-events:auto}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(22,20,15,.3),rgba(22,20,15,0) 30%,rgba(22,20,15,0) 48%,rgba(22,20,15,.72))}
+.cover h1{position:absolute;inset:0;line-height:.74;letter-spacing:-.03em;font-size:15.5vw}
+.cover h1 span{position:absolute;white-space:nowrap}
+.cover .z{left:var(--pad);top:calc(var(--pad) + .02em)}
+.cover .d{right:var(--pad);bottom:var(--pad)}
+.cover .d i{display:inline-block;font-style:normal;animation:drop .75s cubic-bezier(.5,0,.75,0) both,land .35s ease-out;animation-delay:calc(.25s + var(--i)*.11s),calc(1s + var(--i)*.11s)}
+@keyframes drop{from{transform:translateY(-110vh)}}
+@keyframes land{0%{transform:scale(1.06,.9)}100%{transform:none}}
+.cover .d i{transform-origin:50% 100%}
+.line{position:absolute;left:var(--pad);bottom:var(--pad);max-width:20em}
+.line p{font-size:clamp(20px,2vw,28px);line-height:1.2;font-weight:500;margin-bottom:20px}
+.cover .btn{background:var(--paper);color:var(--ink)}.cover .btn:hover{background:var(--mat);color:#fff}
+.iss{position:absolute;right:var(--pad);top:var(--pad);text-align:right;font-size:16px;line-height:1.35;font-weight:500}
+@media(max-width:760px){
+ .cover h1{font-size:43vw}
+ .cover .d{left:var(--pad);right:auto;bottom:calc(var(--pad) + 5vw)}
+ .line{bottom:calc(var(--pad) + 41vw + 14px)}
+ .line p{margin-bottom:14px;max-width:13em}
+ .iss{display:none}
+}
+
+/* running header, shown once the cover is gone */
+.top{position:fixed;inset:0 0 auto;z-index:9;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);height:60px;transform:translateY(-101%);visibility:hidden;transition:transform .3s,visibility .3s}
+.top.on{transform:none;visibility:visible}
+.top a:first-child{font:400 26px/1 var(--big);text-decoration:none;letter-spacing:-.02em}
+.top .btn{min-height:44px;padding:0 18px;font-size:16px}
+
+/* opening statement */
+.say{padding:clamp(88px,13vw,220px) var(--pad)}
+.say h2{font-size:clamp(66px,15.2vw,260px)}
+.say p{font-size:clamp(20px,2.2vw,32px);line-height:1.3;max-width:22em;margin:clamp(28px,4vw,56px) 0 0 auto}
+
+/* windows onto the video */
+.win{height:100vh;height:100svh;display:flex;align-items:flex-end;padding:var(--pad);color:var(--paper);overflow:hidden;pointer-events:none;background:linear-gradient(rgba(22,20,15,0) 55%,rgba(22,20,15,.55))}
+.win .xl{font-size:20vw;line-height:.72;margin:0 0 .04em -.03em}
+.win.r{justify-content:flex-end}
+
+/* bottle spread */
+.shop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}
+.stage{position:relative;height:min(100svh,980px);min-height:600px;padding:84px var(--pad) 40px;display:grid;place-content:center;gap:1.5%;overflow:hidden}
+.stage svg{display:block;height:100%;width:auto;margin:auto;overflow:visible}
+.stage .b{height:100%;animation:in .4s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*12ms)}
+@keyframes in{from{opacity:0;transform:translateY(-24px)}}
+.buy{padding:clamp(56px,8vw,120px) var(--pad);align-self:center}
+.packs label{display:grid;grid-template-columns:minmax(0,1.55em) 1fr;align-items:center;font-size:clamp(84px,10vw,168px);cursor:pointer;color:#a99c84;border-bottom:1px solid var(--line);transition:color .2s}
+.packs label:hover{color:var(--mute)}
+.packs label:has(:checked){color:var(--ink)}
+.packs label:has(:focus-visible){outline:3px solid var(--mat);outline-offset:3px}
+.packs input[type=radio]{position:absolute;opacity:0}
+.packs b{font:400 1em/1 var(--big);letter-spacing:-.04em;padding:.06em 0 .02em;font-variant-numeric:lining-nums}
+.packs span{font-size:clamp(18px,1.7vw,24px);line-height:1.25;color:var(--mute)}
+.packs label:has(:checked) span{color:var(--ink)}
+.team{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;min-height:72px}
+.team div{display:flex;gap:8px}
+.team button{width:48px;height:48px;border:1px solid var(--ink);background:none;color:var(--ink);font:500 24px/1 "Instrument Sans",sans-serif;cursor:pointer;padding:0}
+.team button:hover{background:var(--ink);color:var(--paper)}
+.sw{display:flex;align-items:center;gap:10px;margin:18px 0 32px}
+.sw label{position:relative;cursor:pointer}
+.sw input{position:absolute;opacity:0}
+.sw i{display:block;width:44px;height:44px;border:4px solid var(--paper);box-shadow:0 0 0 1px var(--line)}
+.sw input:checked+i{box-shadow:0 0 0 2px var(--ink)}
+.sw input:focus-visible+i{outline:3px solid var(--mat);outline-offset:3px}
+.fine{font-size:15px;color:var(--mute);margin-top:16px;max-width:32em}
+@media(max-width:860px){.shop{grid-template-columns:1fr}.stage{height:78svh;min-height:480px;padding:72px var(--pad) 0}.packs label{font-size:104px}}
+
+/* mat */
+.mat{position:relative;z-index:1;height:100vh;height:100svh;min-height:560px;background:var(--mat);color:#fff;overflow:hidden}
+.mat canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+.mat h2{position:absolute;left:var(--pad);top:calc(var(--pad) + 64px);font-size:clamp(72px,15.2vw,250px);pointer-events:none}
+.ctl{position:absolute;inset:auto var(--pad) var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;pointer-events:none}
+.ctl p{font-size:clamp(18px,1.7vw,24px);line-height:1.3;max-width:19em}
+.seg{display:flex;pointer-events:auto;background:#fff}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg span{display:flex;align-items:center;min-height:52px;padding:0 20px;color:var(--mat);font-weight:600;white-space:nowrap}
+.seg input:checked+span{background:var(--ink);color:#fff}
+.seg input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+
+/* three words */
+.how{padding:clamp(88px,12vw,200px) var(--pad);list-style:none}
+.how li{display:grid;grid-template-columns:minmax(0,1fr) 15em;gap:32px;align-items:end}
+.how li+li{margin-top:clamp(28px,3vw,48px)}
+.how h3{font-size:min(16vw,290px)}
+.how p{font-size:clamp(18px,1.9vw,28px);line-height:1.3;padding-bottom:.6em}
+
+/* back cover */
+.back{padding:clamp(88px,11vw,180px) var(--pad) 32px}
+.back h2{font-size:clamp(66px,15.2vw,260px)}
+form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;margin-top:clamp(36px,5vw,72px);border:2px solid var(--ink)}
+form input,form select{appearance:none;font:500 18px/1.2 "Instrument Sans",sans-serif;min-height:68px;padding:0 20px;border:0;border-right:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;width:100%}
+form select{background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 26px center/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) right 20px center/7px 7px no-repeat}
+form input::placeholder{color:var(--mute);opacity:1}
+form .btn{min-height:68px}
+#msg{min-height:1.5em;margin-top:14px}
+@media(max-width:760px){form{grid-template-columns:1fr}form input,form select{border-right:0;border-bottom:2px solid var(--ink)}}
+footer{display:flex;justify-content:space-between;gap:12px 40px;flex-wrap:wrap;margin-top:clamp(56px,8vw,120px);padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+footer p{max-width:38em}
+@media(max-width:760px){
+ .say h2,.back h2,.mat h2{font-size:18.2vw}
+ .win .xl{font-size:36vw}
+ .how li{grid-template-columns:1fr;gap:18px}.how li+li{margin-top:44px}
+ .how h3{font-size:22vw}.how p{padding:0;max-width:15em}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bgv" id="bgv" aria-hidden="true"></div>
+<div class="cut" id="cut" aria-hidden="true"></div>
+
+<div class="top" id="top"><a href="#cover">Zero Drop</a><a class="btn" href="#join">Join the waitlist</a></div>
+
+<header class="cover" id="cover">
+  <h1 aria-label="Zero Drop"><span class="z" aria-hidden="true">Zero</span><span class="d" aria-hidden="true"><i style="--i:0">D</i><i style="--i:1">r</i><i style="--i:2">o</i><i style="--i:3">p</i></span></h1>
+  <p class="iss">Issue 01<br>The grip issue</p>
+  <div class="line"><p>Liquid chalk for cheer that stays on your hands.</p><a class="btn" href="#join">Join the waitlist</a></div>
+</header>
+
+<main>
+<section class="page say">
+  <h2>Chalk is for hands. Not mats.</h2>
+  <p>Not black uniforms or white shoes, either.</p>
+</section>
+
+<section class="win"><h2 class="xl">Hold.</h2></section>
+
+<section class="page shop" id="bottle" aria-label="The bottle">
+  <div class="stage" id="stage" role="img"></div>
+  <div class="buy">
+    <fieldset class="packs" id="packs" aria-label="How many bottles">
+      <label><input type="radio" name="p" value="1" checked><b>1</b><span>for your bag</span></label>
+      <label><input type="radio" name="p" value="4"><b>4</b><span>for your stunt group</span></label>
+      <label><input type="radio" name="p" value="t"><b id="tn">20</b><span>for the whole team</span></label>
+    </fieldset>
+    <div class="team"><span id="tl">One bottle per athlete</span><div><button type="button" id="less" aria-label="One athlete fewer">−</button><button type="button" id="more" aria-label="One athlete more">+</button></div></div>
+    <fieldset class="sw" id="sw" aria-label="Cap colour"></fieldset>
+    <a class="btn" href="#join">Join the waitlist</a>
+    <p class="fine">50 ml bottles. Nothing is for sale yet, and packs and colors are still concepts.</p>
+  </div>
+</section>
+
+<section class="mat" id="mat">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <h2>Touch the mat.</h2>
+  <div class="ctl">
+    <p id="say" role="status"></p>
+    <fieldset class="seg" id="seg" aria-label="Chalk type"><label><input type="radio" name="m" value="r" checked><span>Regular chalk</span></label><label><input type="radio" name="m" value="z"><span>Zero Drop</span></label></fieldset>
+  </div>
+</section>
+
+<ol class="page how">
+  <li><h3>Squeeze.</h3><p>One small drop covers both hands.</p></li>
+  <li><h3>Rub.</h3><p>Palms, fingers and wrists, until it goes matte.</p></li>
+  <li><h3>Stunt.</h3><p>Made to last the full routine.</p></li>
+</ol>
+
+<section class="win r"><h2 class="xl">Hit.</h2></section>
+
+<section class="page back" id="join">
+  <h2>Be first on the mat.</h2>
+  <form id="f">
+    <input type="email" id="em" placeholder="Email address" aria-label="Email address" autocomplete="email" required>
+    <select id="role" aria-label="Your position"><option>Base</option><option>Backspot</option><option>Flyer</option><option>Coach</option><option>Parent</option></select>
+    <button class="btn" type="submit">Join the waitlist</button>
+  </form>
+  <p id="msg" role="status"></p>
+  <footer>
+    <p>Concept preview. Zero Drop is a working name. The formula is still in development, so everything here is what we're making it to do, not a tested result.</p>
+    <p><span id="chipt">Partner stunts, NCA</span>. Clips play from YouTube.</p>
+  </footer>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+const framed=window.self!==window.top;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Hero: still artwork where video can't play (Claude preview, reduced motion)
+const bgv=$('bgv');
+const still=()=>{bgv.innerHTML=`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="hl" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#efe4d0"/><stop offset="1" stop-color="#c9b896"/></radialGradient></defs><rect width="1600" height="900" fill="url(#hl)"/><path d="M0 700 L1600 650 L1600 900 L0 900Z" fill="#bba985"/><ellipse cx="1300" cy="700" rx="260" ry="22" fill="#8a7a5c" opacity=".35"/>${framed||reduce?`<g fill="none" stroke="#5c5140" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".5" transform="translate(220 0)"><circle cx="1080" cy="168" r="20"/><path d="M1080 190v88M1080 205l-30-50M1080 205l34-46M1080 278l-8 70M1080 278l10 70"/><circle cx="1010" cy="430" r="20"/><circle cx="1150" cy="430" r="20"/><path d="M1010 452v110M1150 452v110M1010 470l50-118M1150 470l-58-118M1010 562l-30 120M1010 562l22 120M1150 562l-22 120M1150 562l30 120"/><circle cx="1080" cy="470" r="20"/><path d="M1080 492v100M1080 510l-46-40M1080 510l48-40M1080 592l-18 92M1080 592l20 92"/></g>`:""}</svg>`;if(framed){const a=document.createElement('a');a.className='btn live';a.href='https://romanruse.github.io/zero-drop_site/magazine/';a.target='_blank';a.rel='noopener';a.textContent='▶ This preview can’t play video. Open the live site';document.querySelector('.cover').appendChild(a)}};
+// Hero video: one full-screen player that cuts through short wide partner stunt clips from YouTube
+// (start/stop times, nothing downloaded). Same setup as the first site. Swap in your own clips via OWN.
+const SRCV={a:{id:'ucIttR7_RI8',t:'wide'},b:{id:'w2i73q2_RbA',t:'wide'},c:{id:'et5Dd0WHZo4',t:'wide'}};
+// [source, start second, length]: each window was checked frame by frame so the flyer is up the whole time
+const CUTS=[['a',25,6],['c',32,5],['b',16,4],['c',26,3],['a',37,4],['c',40,5],['b',32,5],['a',44,5],['c',47,4],['b',51,4],['a',53,4],['c',56,6]];
+const LEN=6,OWN=[];
+const fit=()=>{const W=bgv.clientWidth,H=bgv.clientHeight;bgv.querySelectorAll('.pl').forEach(p=>{const f=p.querySelector('iframe');if(!f)return;const tall=p.dataset.t==='tall';
+ // wide clips are never cropped: the whole 16:9 frame always fits inside the hero
+ let Hf,Wf,top;if(tall){Hf=Math.max(H,W*16/9);Wf=Hf*16/9;top=(H-Hf)*0.42}else{Hf=Math.max(H,W*9/16);Wf=Hf*16/9;top=(H-Hf)/2} // cover: the video fills the whole hero
+ // extra player height above and below the video: YouTube's title bar and logo land there and are clipped away, the video itself is not
+ const pad=tall?0:Math.max(70,Hf*.12);f.style.width=Wf+'px';f.style.height=Hf+2*pad+'px';f.style.left=(W-Wf)/2+'px';f.style.top=top-pad+'px';f.style.clipPath=`inset(${pad}px 0 ${pad}px 0)`})};
+const rob=new ResizeObserver(fit);rob.observe(bgv);
+if(framed||reduce){still()}
+else if(OWN.length){let k=0;const v=document.createElement('video');Object.assign(v,{muted:true,autoplay:true,playsInline:true,src:OWN[0]});v.className='own';v.onended=()=>{k=(k+1)%OWN.length;v.src=OWN[k];v.play()};bgv.appendChild(v)}
+else{
+ still();
+ const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+ window.onYouTubeIframeAPIReady=()=>{
+  // One player per source video, loaded once; each cut is a jump inside it.
+  // Hidden players are left to play through any YouTube ad before they are used.
+  const keys=Object.keys(SRCV),P={},D={},started={},bad={};
+  const chipt=document.getElementById('chipt'),cutEl=document.getElementById('cut');chipt.textContent='Loading stunt clips…';
+  const fallback=()=>{if(cur===null)chipt.textContent='Clips unavailable right now'};setTimeout(()=>go(),5000);let k=0,cur=null,ready=0;
+  const vars={autoplay:1,mute:1,controls:0,disablekb:1,playsinline:1,rel:0,iv_load_policy:3,cc_load_policy:0};
+  const nextOf=(key,from)=>{for(let j=1;j<=CUTS.length;j++){const c=CUTS[(from+j)%CUTS.length];if(c[0]===key)return c[1]}};
+  keys.forEach(key=>{const v=SRCV[key],d=document.createElement('div');d.className='pl';d.dataset.t=v.t;const slot=document.createElement('div');d.appendChild(slot);bgv.appendChild(d);D[key]=d;if(key===CUTS[0][0])d.classList.add('on'); // first player is visible right away, even while YouTube loads
+  
+   P[key]=new YT.Player(slot,{videoId:v.id,host:'https://www.youtube-nocookie.com',playerVars:{...vars,start:CUTS.find(c=>c[0]===key)[1]},events:{onError:()=>{bad[key]=1;if(keys.every(x=>bad[x]))fallback()},onReady:e=>{e.target.mute();try{e.target.unloadModule('captions')}catch(_){};fit();if(++ready===keys.length)go()}}})});
+  const usable=key=>!bad[key]&&(key===cur||started[key]&&[1,2,3].includes(P[key].getPlayerState()));
+  // A new source only becomes visible once it is actually playing from its start point;
+  // until then the previous clip stays on screen, so there is never an empty frame between cuts.
+  // Each cut hands over 0.7s before its window ends, because the swap takes about that long to show.
+  // The next clip's player starts rolling hidden PRE seconds before its cut (from start-PRE), so when it
+  // swaps in it is already playing at its start point: no frozen or buffering frames. Until it is moving,
+  // the previous clip stays on screen. Consecutive cuts always use different source videos.
+  const PRE=1.5;let swapOld=null,swapAt=0,pre=null,lastT=-1;
+  const ok=x=>!bad[x]&&(usable(x)||started[x]);
+  const nextIdx=()=>{for(const same of [false,true])for(let j=1;j<=CUTS.length;j++){const n=(k+j)%CUTS.length,x=CUTS[n][0];if((x===cur)===same&&ok(x))return n}return -1};
+  function finishSwap(){D[cur].classList.add('on');if(swapOld){D[swapOld].classList.remove('on');const o=swapOld;setTimeout(()=>{if(o!==cur){P[o].pauseVideo()}},300)}swapOld=null}
+  function show(i){chipt.textContent='Partner stunts, NCA';const [key,st]=CUTS[i];const p=P[key];
+   if(!(pre&&pre.n===i))p.seekTo(Math.max(0,st-(cur===null||cur===key?0:PRE)),true);p.playVideo();pre=null;lastT=-1;
+   if(cur===key){cutEl.classList.remove('go');void cutEl.offsetWidth;cutEl.classList.add('go')}
+   else{if(swapOld)finishSwap();const old=cur;cur=key;k=i;if(old===null){keys.forEach(x=>{if(x!==key)D[x].classList.remove('on')});finishSwap()}else{swapOld=old;swapAt=Date.now()}}k=i}
+  function go(){if(go.on)return;go.on=1;
+   setInterval(()=>{
+    keys.forEach(x=>{if(x===cur||x===swapOld||bad[x]||!P[x].getPlayerState)return;const s=P[x].getPlayerState();if(!started[x]){if(s===1){started[x]=1;P[x].seekTo(nextOf(x,k),true);P[x].pauseVideo()}else if(s!==3)P[x].playVideo()}else if(pre&&pre.key===x&&s!==1&&s!==3)P[x].playVideo()});
+    if(cur===null){const f=CUTS.findIndex(c=>started[c[0]]);if(f>=0)show(f);return}
+    const p=P[cur],st=p.getPlayerState(),t=p.getCurrentTime(),[,cs,cl]=CUTS[k],end=cs+(cl||LEN)-.7;
+    if(swapOld){const moving=st===1&&t>=cs-.05&&lastT>=0&&t>lastT;lastT=t;if(moving||Date.now()-swapAt>3500)finishSwap();else{if(st===2||st===5||st===-1)p.playVideo();return}}
+    if(st===2||st===5||st===-1)p.playVideo();
+    if(st===1&&!pre&&end-t<=PRE){const n=nextIdx();if(n>=0&&CUTS[n][0]!==cur){const q=P[CUTS[n][0]];q.seekTo(Math.max(0,CUTS[n][1]-PRE),true);q.playVideo();pre={n,key:CUTS[n][0]}}}
+    if(st===0||(st===1&&t>=end)){const n=pre?pre.n:nextIdx();if(n>=0)show(n)}
+   },250);
+  }
+ };
+}
+
+
+// ---- running header ----
+const cover=$('cover'),onS=()=>$('top').classList.toggle('on',scrollY>cover.offsetHeight-70);
+addEventListener('scroll',onS,{passive:true});onS();
+
+// ---- bottles ----
+const CAPS=[['Mat blue','#2340c4'],['Black','#1b1a17'],['Rose','#dfa9a4'],['Sage','#9fb396'],['Gold','#c9a35a']];
+$('sw').innerHTML=CAPS.map(([n,c],i)=>`<label title="${n}"><input type="radio" name="c" value="${c}" aria-label="${n}"${i?'':' checked'}><i style="background:${c}"></i></label>`).join('');
+$('sw').addEventListener('change',e=>root.style.setProperty('--cap',e.target.value));
+const bottle=i=>`<div class="b" style="--i:${i}"><svg viewBox="0 0 220 470" aria-hidden="true"><rect x="66" y="0" width="88" height="92" style="fill:var(--cap)"/><rect x="66" y="0" width="22" height="92" fill="#fff" opacity=".16"/><rect x="132" y="0" width="22" height="92" fill="#000" opacity=".16"/><rect x="78" y="92" width="64" height="12" fill="#cfc4ae"/><path d="M10 164q0-60 60-60h80q60 0 60 60v290q0 16-16 16H26q-16 0-16-16z" fill="#fffdf8"/><path d="M10 164q0-60 60-60h-14q-24 8-24 60v306h-6q-16 0-16-16z" fill="#ece3d2"/><path d="M210 164q0-60-60-60h14q18 8 18 60v306h12q16 0 16-16z" fill="#dfd3bc"/><g font-family="Rozha One,Didot,serif" font-size="68" fill="#16140f" letter-spacing="-3"><text x="107" y="262" text-anchor="middle">Zero</text><text x="107" y="318" text-anchor="middle">Drop</text></g><text x="106" y="432" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="14" fill="#16140f">Liquid chalk, 50 ml</text></svg></div>`;
+let team=20;const stage=$('stage');
+function packs(){
+ const v=document.querySelector('[name=p]:checked').value,n=v==='t'?team:+v;
+ const cs=getComputedStyle(stage),W=stage.clientWidth-2*parseFloat(cs.paddingLeft),H=stage.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+ // pick the column count that draws the n bottles as large as possible
+ let best={h:0,c:1};for(let c=1;c<=n;c++){const r=Math.ceil(n/c),h=Math.min((H-(r-1)*12)/r,(W-(c-1)*12)/c*470/220);if(h>best.h)best={h,c}}
+ stage.style.gridTemplateColumns=`repeat(${best.c},${best.h*220/470}px)`;stage.style.gridAutoRows=best.h+'px';stage.style.gap='12px';
+ if(stage.childElementCount!==n)stage.innerHTML=Array.from({length:n},(_,i)=>bottle(i)).join('');
+ stage.setAttribute('aria-label',n===1?'One Zero Drop bottle':n+' Zero Drop bottles');
+ $('tn').textContent=team;$('less').disabled=team<=5;$('more').disabled=team>=38;
+}
+$('packs').addEventListener('change',packs);
+const step=d=>{team=Math.min(38,Math.max(5,team+d));document.querySelector('[name=p][value=t]').checked=true;packs()};
+$('less').onclick=()=>step(-1);$('more').onclick=()=>step(1);
+new ResizeObserver(packs).observe(stage);
+
+// ---- mat: dust stays with regular chalk, a faint touch mark fades with Zero Drop ----
+const cv=$('cv'),x=cv.getContext('2d');let mode='r',marks=[],W=0,H=0,D=1,running=false,cells=new Set();
+function strips(){x.globalAlpha=1;x.fillStyle='#2340c4';x.fillRect(0,0,cv.width,cv.height);const w=Math.max(150,W/6)*D;x.fillStyle='rgba(10,14,60,.35)';for(let i=w;i<cv.width;i+=w)x.fillRect(i,0,2*D,cv.height)}
+function puff(px,py,n=30,s=30){x.fillStyle='#f7f3ea';for(let i=0;i<n;i++){const a=Math.random()*6.283,r=Math.random()**1.5*s*D;x.globalAlpha=.15+Math.random()*.55;x.beginPath();x.arc(px*D+Math.cos(a)*r,py*D+Math.sin(a)*r,(.4+Math.random()*2)*D,0,7);x.fill()}x.globalAlpha=1;cells.add((px/W*16|0)+'_'+(py/H*12|0))}
+function hand(px,py,k,rot){const c=Math.cos(rot),s=Math.sin(rot),P=(u,v,n,r)=>puff(px+(u*c-v*s)*k,py+(u*s+v*c)*k,n,r*k);
+ P(0,0,420,34);P(-8,14,260,28);P(12,12,260,26);[[-30,-46],[-9,-60],[13,-58],[33,-42]].forEach(([u,v])=>{for(let t=.45;t<=1.25;t+=.13)P(u*t,v*t,60,9)});for(let t=.5;t<=1.3;t+=.15)P(-44*t,8*t-6,60,10)}
+function tell(){const p=Math.min(100,Math.round(cells.size/192*100));$('say').textContent=mode==='z'?'Drag again. This is what we\u2019re making it to leave: nothing.':cells.size>14?`${p}% of the mat is chalk now.`:'Drag your hand across it.'}
+function reset(){D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;cells.clear();marks=[];strips();
+ if(mode==='r'){const k=Math.min(1.7,Math.max(1,W/800));const w=W>800;hand(W*(w?.84:.68),H*(w?.42:.56),k,.35);hand(W*(w?.68:.34),H*(w?.68:.66),k,-.3);cells.clear()}tell()}
+function loop(){strips();marks.forEach(m=>{x.globalAlpha=m.t*.3;x.fillStyle='#fff';x.beginPath();x.arc(m.x*D,m.y*D,22*D*m.t,0,7);x.fill();m.t-=.035});x.globalAlpha=1;marks=marks.filter(m=>m.t>0);if(marks.length&&mode==='z')requestAnimationFrame(loop);else running=false}
+let last=null;
+function touch(e){const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+ if(mode==='r'){const n=last?Math.min(12,Math.ceil(Math.hypot(px-last.x,py-last.y)/16)):1;for(let i=1;i<=n;i++)puff(last?last.x+(px-last.x)*i/n:px,last?last.y+(py-last.y)*i/n:py);tell()}
+ else{marks.push({x:px,y:py,t:1});if(!running){running=true;requestAnimationFrame(loop)}}
+ last={x:px,y:py}}
+cv.addEventListener('pointerdown',e=>{last=null;touch(e)});cv.addEventListener('pointermove',touch);
+['pointerleave','pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>last=null));
+$('seg').addEventListener('change',e=>{mode=e.target.value;reset()});
+let lw=0;new ResizeObserver(()=>{if(cv.clientWidth!==lw||Math.abs(cv.clientHeight-H)>120){lw=cv.clientWidth;reset()}}).observe(cv);
+
+$('f').addEventListener('submit',e=>{e.preventDefault();$('msg').textContent='Thanks. This is a preview, so nothing was saved or sent.';$('f').reset()});
+}
+</script>
+</body>
+</html>
