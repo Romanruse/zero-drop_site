@@ -66,10 +66,36 @@ a{color:inherit}
 .top a:first-child{font:400 26px/1 var(--big);text-decoration:none;letter-spacing:-.02em}
 .top .btn{min-height:44px;padding:0 18px;font-size:16px}
 
+/* ticker */
+.tick{position:relative;z-index:1;background:var(--mat);color:var(--paper);overflow:hidden;padding:clamp(14px,1.6vw,26px) 0 clamp(12px,1.4vw,22px)}
+.tick div{display:flex;width:max-content;animation:tick 26s linear infinite;font:400 clamp(34px,5vw,84px)/1 var(--big);letter-spacing:-.02em;white-space:nowrap}
+.tick span{padding-right:.9em}
+.tick span:nth-child(even){color:transparent;-webkit-text-stroke:1.2px var(--paper)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* film grain over the video windows and colour cards */
+.cover::after,.win::after,.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* cap colours, a rail of cards */
+.caps{padding-bottom:clamp(72px,9vw,150px)}
+.caps h2{font-size:12.5vw;padding:clamp(40px,6vw,96px) var(--pad) clamp(28px,3.4vw,56px)}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);padding:4px var(--pad) 8px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{position:relative;flex:1 0 min(68vw,300px);scroll-snap-align:start;height:clamp(420px,60vh,620px);overflow:hidden;cursor:pointer;background:var(--t);color:var(--f)}
+.card input{position:absolute;opacity:0}
+.card:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.card b{position:absolute;left:18px;top:18px;font:400 clamp(38px,3.4vw,54px)/.9 var(--big);letter-spacing:-.02em}
+.card em{position:absolute;right:0;bottom:0;z-index:2;font-style:normal;font-weight:600;font-size:16px;padding:12px 16px;background:var(--paper);color:var(--ink)}
+.card:has(:checked) em{background:var(--ink);color:var(--paper)}
+.card svg{position:absolute;left:50%;top:22%;height:96%;width:auto;translate:-50% 0;transition:translate .22s cubic-bezier(.2,.9,.3,1),rotate .22s cubic-bezier(.2,.9,.3,1)}
+.card:has(:checked) svg{translate:-50% -5%}
+@media(hover:hover){.card:hover svg{translate:-50% -7%;rotate:-5deg}}
+@media(max-width:760px){.caps h2{font-size:18.2vw}}
+
 /* opening statement */
 .say{padding:clamp(88px,13vw,220px) var(--pad)}
 .say h2{font-size:clamp(66px,15.2vw,260px)}
-.say p{font-size:clamp(20px,2.2vw,32px);line-height:1.3;max-width:22em;margin:clamp(28px,4vw,56px) 0 0 auto}
+.say p{font:400 clamp(38px,6.4vw,110px)/1 var(--big);letter-spacing:-.02em;color:var(--mat);text-align:right;margin-top:clamp(28px,3vw,48px)}
 
 /* windows onto the video */
 .win{height:100vh;height:100svh;display:flex;align-items:flex-end;padding:var(--pad);color:var(--paper);overflow:hidden;pointer-events:none;background:linear-gradient(rgba(22,20,15,0) 55%,rgba(22,20,15,.55))}
@@ -95,12 +121,7 @@ a{color:inherit}
 .team div{display:flex;gap:8px}
 .team button{width:48px;height:48px;border:1px solid var(--ink);background:none;color:var(--ink);font:500 24px/1 "Instrument Sans",sans-serif;cursor:pointer;padding:0}
 .team button:hover{background:var(--ink);color:var(--paper)}
-.sw{display:flex;align-items:center;gap:10px;margin:18px 0 32px}
-.sw label{position:relative;cursor:pointer}
-.sw input{position:absolute;opacity:0}
-.sw i{display:block;width:44px;height:44px;border:4px solid var(--paper);box-shadow:0 0 0 1px var(--line)}
-.sw input:checked+i{box-shadow:0 0 0 2px var(--ink)}
-.sw input:focus-visible+i{outline:3px solid var(--mat);outline-offset:3px}
+.buy>.btn{margin-top:18px}
 .fine{font-size:15px;color:var(--mute);margin-top:16px;max-width:32em}
 @media(max-width:860px){.shop{grid-template-columns:1fr}.stage{height:78svh;min-height:480px;padding:72px var(--pad) 0}.packs label{font-size:104px}}
 
@@ -125,16 +146,17 @@ a{color:inherit}
 .how p{font-size:clamp(18px,1.9vw,28px);line-height:1.3;padding-bottom:.6em}
 
 /* back cover */
-.back{padding:clamp(88px,11vw,180px) var(--pad) 32px}
+.back{padding:clamp(88px,11vw,180px) var(--pad) clamp(56px,7vw,110px);background:var(--mat);color:#fff}
+.back :focus-visible{outline-color:#fff}
 .back h2{font-size:clamp(66px,15.2vw,260px)}
-form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;margin-top:clamp(36px,5vw,72px);border:2px solid var(--ink)}
+form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;margin-top:clamp(36px,5vw,72px);border:2px solid var(--paper);background:var(--paper);color:var(--ink)}
 form input,form select{appearance:none;font:500 18px/1.2 "Instrument Sans",sans-serif;min-height:68px;padding:0 20px;border:0;border-right:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;width:100%}
 form select{background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 26px center/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) right 20px center/7px 7px no-repeat}
 form input::placeholder{color:var(--mute);opacity:1}
-form .btn{min-height:68px}
+form .btn{min-height:68px}form .btn:hover{background:#000}
 #msg{min-height:1.5em;margin-top:14px}
 @media(max-width:760px){form{grid-template-columns:1fr}form input,form select{border-right:0;border-bottom:2px solid var(--ink)}}
-footer{display:flex;justify-content:space-between;gap:12px 40px;flex-wrap:wrap;margin-top:clamp(56px,8vw,120px);padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+footer{display:flex;justify-content:space-between;gap:12px 40px;flex-wrap:wrap;position:relative;z-index:1;background:var(--paper);padding:32px var(--pad) 40px;font-size:15px;color:var(--mute)}
 footer p{max-width:38em}
 @media(max-width:760px){
  .say h2,.back h2,.mat h2{font-size:18.2vw}
@@ -158,9 +180,10 @@ footer p{max-width:38em}
 </header>
 
 <main>
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
 <section class="page say">
-  <h2>Chalk is for hands. Not mats.</h2>
-  <p>Not black uniforms or white shoes, either.</p>
+  <h2>Leave it all on the mat.</h2>
+  <p>Except the chalk.</p>
 </section>
 
 <section class="win"><h2 class="xl">Hold.</h2></section>
@@ -174,10 +197,14 @@ footer p{max-width:38em}
       <label><input type="radio" name="p" value="t"><b id="tn">20</b><span>for the whole team</span></label>
     </fieldset>
     <div class="team"><span id="tl">One bottle per athlete</span><div><button type="button" id="less" aria-label="One athlete fewer">−</button><button type="button" id="more" aria-label="One athlete more">+</button></div></div>
-    <fieldset class="sw" id="sw" aria-label="Cap colour"></fieldset>
     <a class="btn" href="#join">Join the waitlist</a>
     <p class="fine">50 ml bottles. Nothing is for sale yet, and packs and colors are still concepts.</p>
   </div>
+</section>
+
+<section class="page caps">
+  <h2>Pick your cap.</h2>
+  <fieldset class="rail" id="sw" aria-label="Cap color"></fieldset>
 </section>
 
 <section class="mat" id="mat">
@@ -205,12 +232,12 @@ footer p{max-width:38em}
     <button class="btn" type="submit">Join the waitlist</button>
   </form>
   <p id="msg" role="status"></p>
-  <footer>
-    <p>Concept preview. Zero Drop is a working name. The formula is still in development, so everything here is what we're making it to do, not a tested result.</p>
-    <p><span id="chipt">Partner stunts, NCA</span>. Clips play from YouTube.</p>
-  </footer>
 </section>
 </main>
+<footer>
+  <p>Concept preview. Zero Drop is a working name. The formula is still in development, so everything here is what we're making it to do, not a tested result.</p>
+  <p><span id="chipt">Partner stunts, NCA</span>. Clips play from YouTube.</p>
+</footer>
 
 <script>
 {
@@ -285,10 +312,12 @@ const cover=$('cover'),onS=()=>$('top').classList.toggle('on',scrollY>cover.offs
 addEventListener('scroll',onS,{passive:true});onS();
 
 // ---- bottles ----
-const CAPS=[['Mat blue','#2340c4'],['Black','#1b1a17'],['Rose','#dfa9a4'],['Sage','#9fb396'],['Gold','#c9a35a']];
-$('sw').innerHTML=CAPS.map(([n,c],i)=>`<label title="${n}"><input type="radio" name="c" value="${c}" aria-label="${n}"${i?'':' checked'}><i style="background:${c}"></i></label>`).join('');
-$('sw').addEventListener('change',e=>root.style.setProperty('--cap',e.target.value));
+const CAPS=[['Mat blue','#2340c4','#c3cbf0','#16140f'],['Blackout','#1b1a17','#cdc4b2','#16140f'],['Bow pink','#d9828f','#f3cfd1','#16140f'],['Sage','#7f9a75','#cdd8c4','#16140f'],['Medal gold','#c08d2f','#ecd59b','#16140f']];
+$('tk').innerHTML=[0,1].map(()=>['No prints','No dust','No mess','All grip','No prints','No dust','No mess','All grip'].map(w=>`<span>${w}</span>`).join('')).join('');
 const bottle=i=>`<div class="b" style="--i:${i}"><svg viewBox="0 0 220 470" aria-hidden="true"><rect x="66" y="0" width="88" height="92" style="fill:var(--cap)"/><rect x="66" y="0" width="22" height="92" fill="#fff" opacity=".16"/><rect x="132" y="0" width="22" height="92" fill="#000" opacity=".16"/><rect x="78" y="92" width="64" height="12" fill="#cfc4ae"/><path d="M10 164q0-60 60-60h80q60 0 60 60v290q0 16-16 16H26q-16 0-16-16z" fill="#fffdf8"/><path d="M10 164q0-60 60-60h-14q-24 8-24 60v306h-6q-16 0-16-16z" fill="#ece3d2"/><path d="M210 164q0-60-60-60h14q18 8 18 60v306h12q16 0 16-16z" fill="#dfd3bc"/><g font-family="Rozha One,Didot,serif" font-size="68" fill="#16140f" letter-spacing="-3"><text x="107" y="262" text-anchor="middle">Zero</text><text x="107" y="318" text-anchor="middle">Drop</text></g><text x="106" y="432" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="14" fill="#16140f">Liquid chalk, 50 ml</text></svg></div>`;
+$('sw').innerHTML=CAPS.map(([n,c,t,f],i)=>`<label class="card" style="--cap:${c};--t:${t};--f:${f}"><input type="radio" name="c" value="${c}"${i?'':' checked'}><b>${n}</b>${bottle(0).replace(/^<div[^>]*>|<\/div>$/g,'')}<em></em></label>`).join('');
+const picked=()=>document.querySelectorAll('.card').forEach(k=>{const i=k.querySelector('input');k.querySelector('em').textContent=i.checked?'Yours':'Pick';if(i.checked)root.style.setProperty('--cap',i.value)});
+$('sw').addEventListener('change',picked);picked();
 let team=20;const stage=$('stage');
 function packs(){
  const v=document.querySelector('[name=p]:checked').value,n=v==='t'?team:+v;
