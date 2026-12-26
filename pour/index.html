@@ -8,7 +8,7 @@
 <meta name="description" content="Concept site for a no-mess liquid chalk made for all star cheer. Scroll to open the bottle and pour it.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="fetch" href="f/first.webp" crossorigin>
+<link rel="preload" as="fetch" href="f/first.webp?v=2" crossorigin>
 <style>
 /* The pour is a rendered 3D sequence (f/000.webp to f/149.webp) drawn on a canvas and
    driven by scroll. Below it, cream pages scroll over one fixed video layer, and the
@@ -42,7 +42,7 @@ a{color:inherit}
 .page,.win{position:relative;z-index:1}
 .page{background:var(--paper)}
 /* cream pages float above the video and throw a shadow on it */
-.qa,.back{box-shadow:0 0 90px rgba(22,20,15,.55)}
+.back{box-shadow:0 0 90px rgba(22,20,15,.55)}
 
 /* the pour: a tall section with one screen pinned inside it */
 .pour{position:relative;z-index:1;height:640vh;background:var(--paper)}
@@ -57,14 +57,10 @@ a{color:inherit}
 .cue{position:absolute;right:var(--pad);top:calc(var(--v) - var(--pad));transform:translateY(-100%);display:flex;align-items:center;gap:12px;font-weight:600}
 .cue::after{content:"";width:2px;height:44px;background:linear-gradient(var(--ink) 50%,transparent 0) 0 0/100% 200%;animation:cue 1.6s linear infinite}
 @keyframes cue{from{background-position:0 100%}to{background-position:0 -100%}}
-.word{position:absolute;overflow:hidden;font:400 min(var(--side),30vh)/1 var(--big);letter-spacing:-.03em;padding:.06em .08em .12em 0;left:var(--pad);top:calc(var(--v)*.5);translate:0 -50%;visibility:hidden}
-.word span{display:block}
-.word.r{left:auto;right:var(--pad)}
-.word.w{color:var(--paper)}
 .end{position:absolute;inset:0 0 auto;height:var(--v);color:var(--paper);visibility:hidden}
 .end h2{position:absolute;left:var(--pad);top:50%;translate:0 -50%;font-size:min(var(--side),27vh);line-height:.86}
-.end div{position:absolute;right:var(--pad);top:50%;translate:0 -50%;width:min(24vw,18em);font-size:clamp(19px,1.7vw,26px);line-height:1.25;font-weight:500}
-.end .btn{margin-top:22px;background:var(--paper);color:var(--ink)}.end .btn:hover{background:var(--ink);color:var(--paper)}
+.end div{position:absolute;left:var(--pad);top:calc(50% + min(var(--side),27vh)*.86 + 32px)}
+.end .btn{background:var(--paper);color:var(--ink)}.end .btn:hover{background:var(--ink);color:var(--paper)}
 /* portrait screens: the bottle fills the middle, so words sit above it */
 @media(max-aspect-ratio:1/1){
  .open br,.end br{display:none}
@@ -73,10 +69,9 @@ a{color:inherit}
  .open .b2{left:var(--pad);right:auto;top:calc(var(--pad) + 4px + min(14.6vw,8.4vh)*.9)}
  .open .sub{font-size:18px;max-width:9.5em}.cue{font-size:16px}
  .floor{top:85.6%}
- .word,.word.r{left:var(--pad);right:auto;top:calc(var(--pad)*.6);translate:0 0;font-size:min(27vw,15vh)}
  .end h2{top:calc(var(--pad) + 4px);translate:0 0;font-size:min(21vw,11vh);white-space:nowrap}
  .end div{left:var(--pad);right:var(--pad);width:auto;top:auto;bottom:var(--pad);translate:0 0}
- .end p{display:none}.end .btn{margin:0;width:100%}
+ .end .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.pour{height:100vh}.cue{display:none}}
 
@@ -99,59 +94,22 @@ a{color:inherit}
 /* windows onto the video */
 .win{height:100vh;height:100svh;display:flex;align-items:flex-end;padding:var(--pad);color:var(--paper);overflow:hidden;pointer-events:none;background:linear-gradient(rgba(22,20,15,0) 55%,rgba(22,20,15,.55))}
 .win .xl{font-size:20vw;line-height:.72;margin:0 0 .04em -.03em}
-.win.r{justify-content:flex-end}
-
-/* mat */
-.mat{position:relative;z-index:1;height:100vh;height:100svh;min-height:560px;background:var(--mat);color:#fff;overflow:hidden}
-.mat canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
-.mat::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 62% 40%,rgba(255,255,255,.16),rgba(255,255,255,0) 60%),radial-gradient(ellipse at 50% 45%,rgba(6,10,50,0) 45%,rgba(6,10,50,.5))}
-.mat h2,.ctl{z-index:1}
-.mat h2{position:absolute;left:var(--pad);top:calc(var(--pad) + 64px);font-size:clamp(72px,15.2vw,250px);pointer-events:none}
-.ctl{position:absolute;inset:auto var(--pad) var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;pointer-events:none}
-.ctl p{font-size:clamp(18px,1.7vw,24px);line-height:1.3;max-width:19em}
-.seg{display:flex;pointer-events:auto;background:#fff}
-.seg label{position:relative;cursor:pointer}
-.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.seg span{display:flex;align-items:center;min-height:52px;padding:0 20px;color:var(--mat);font-weight:600;white-space:nowrap}
-.seg input:checked+span{background:var(--ink);color:#fff}
-.seg input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
-
-/* three words */
-.how{padding:clamp(88px,12vw,200px) var(--pad);list-style:none}
-.how li{display:grid;grid-template-columns:minmax(0,1fr) 15em;gap:32px;align-items:end}
-.how li+li{margin-top:clamp(28px,3vw,48px)}
-.how h3{font-size:min(16vw,290px)}
-.how p{font-size:clamp(18px,1.9vw,28px);line-height:1.3;padding-bottom:.6em}
-
-/* quick answers */
-.qa{padding:0 var(--pad) clamp(88px,11vw,180px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px clamp(32px,6vw,110px);align-items:start}
-.qa h2{font-size:clamp(52px,8vw,136px)}
-details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-size:clamp(19px,1.8vw,26px);line-height:1.25;font-weight:500}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:400 34px/.7 "Instrument Sans",sans-serif;color:var(--mat)}
-details[open] summary::after{content:"\2212"}
-details p{padding:0 48px 24px 0;max-width:34em}
-@media(max-width:760px){.qa{grid-template-columns:minmax(0,1fr)}.qa h2{font-size:18.2vw}}
 
 /* back cover */
 .back{padding:clamp(88px,11vw,180px) var(--pad) clamp(56px,7vw,110px);background:var(--mat);color:#fff}
 .back :focus-visible{outline-color:#fff}
 .back h2{font-size:clamp(66px,15.2vw,260px)}
-form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;margin-top:clamp(36px,5vw,72px);border:2px solid var(--paper);background:var(--paper);color:var(--ink)}
-form input,form select{appearance:none;font:500 18px/1.2 "Instrument Sans",sans-serif;min-height:68px;padding:0 20px;border:0;border-right:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;width:100%}
-form select{background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 26px center/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) right 20px center/7px 7px no-repeat}
+form{display:grid;max-width:900px;grid-template-columns:minmax(0,1fr) auto;margin-top:clamp(36px,5vw,72px);border:2px solid var(--paper);background:var(--paper);color:var(--ink)}
+form input{appearance:none;font:500 18px/1.2 "Instrument Sans",sans-serif;min-height:68px;padding:0 20px;border:0;border-right:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;width:100%}
 form input::placeholder{color:var(--mute);opacity:1}
 form .btn{min-height:68px}form .btn:hover{background:#000}
 #msg{min-height:1.5em;margin-top:14px}
-@media(max-width:760px){form{grid-template-columns:1fr}form input,form select{border-right:0;border-bottom:2px solid var(--ink)}}
+@media(max-width:760px){form{grid-template-columns:1fr}form input{border-right:0;border-bottom:2px solid var(--ink)}}
 footer{display:flex;justify-content:space-between;gap:12px 40px;flex-wrap:wrap;position:relative;z-index:1;background:var(--paper);padding:32px var(--pad) 40px;font-size:15px;color:var(--mute)}
 footer p{max-width:38em}
 @media(max-width:760px){
- .say h2,.back h2,.mat h2{font-size:18.2vw}
+ .say h2,.back h2{font-size:18.2vw}
  .win .xl{font-size:36vw}
- .how li{grid-template-columns:1fr;gap:18px}.how li+li{margin-top:44px}
- .how h3{font-size:22vw}.how p{padding:0;max-width:15em}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -170,52 +128,23 @@ footer p{max-width:38em}
     <p class="sub">Liquid chalk made for all star cheer.</p>
     <p class="cue" aria-hidden="true">Scroll to open</p>
   </div>
-  <div aria-hidden="true"><div class="word" id="w0"><span>Twist.</span></div><div class="word" id="w1"><span>Tip.</span></div><div class="word w" id="w2"><span>Pour.</span></div></div>
   <canvas id="film" role="img" aria-label="A white Zero Drop bottle loses its blue cap, tips over and pours liquid chalk into two cupped hands."></canvas>
-  <div class="end" id="end"><h2>Rub <br>it in.</h2><div><p>Palms, fingers and wrists, until it goes matte.</p><a class="btn" href="#join">Join the waitlist</a></div></div>
+  <div class="end" id="end"><h2>Rub <br>it in.</h2><div><a class="btn" href="#join">Join the waitlist</a></div></div>
 </div></header>
 
 <main>
 <section class="page say">
   <h2>Leave it all on the mat.</h2>
   <p class="pun">Except the chalk.</p>
-  <p class="why">Regular liquid chalk dries to powder, and powder goes everywhere. We're making ours to dry into your skin and stay there.</p>
+  <p class="why">We're making a liquid chalk that dries into your skin and stays there.</p>
 </section>
 
-<section class="win"><p class="tap">Tap to start the stunts</p><h2 class="xl">Hold.</h2></section>
-
-<section class="mat" id="mat">
-  <canvas id="cv" aria-hidden="true"></canvas>
-  <h2>Touch the mat.</h2>
-  <div class="ctl">
-    <p id="say" role="status"></p>
-    <fieldset class="seg" id="seg" aria-label="Chalk type"><label><input type="radio" name="m" value="r" checked><span>Regular chalk</span></label><label><input type="radio" name="m" value="z"><span>Zero Drop</span></label></fieldset>
-  </div>
-</section>
-
-<ol class="page how">
-  <li><h3>Squeeze.</h3><p>One small drop covers both hands.</p></li>
-  <li><h3>Rub.</h3><p>Work it in until your hands feel dry.</p></li>
-  <li><h3>Stunt.</h3><p>Made to last the full routine.</p></li>
-</ol>
-
-<section class="page qa">
-  <h2>Quick answers.</h2>
-  <div>
-    <details name="q" open><summary>When can I buy it?</summary><p>Not yet. The formula is still being worked out. The waitlist will hear first when there's a first batch.</p></details>
-    <details name="q"><summary>Is it only for bases?</summary><p>No. Bases and backspots need grip on wrists and feet, and flyers need solid hand-holds in pyramids. It's for the whole stunt group.</p></details>
-    <details name="q"><summary>Does it wash off?</summary><p>That's the goal: it holds through the routine, then comes off with soap and water.</p></details>
-    <details name="q"><summary>Can my gym order for the team?</summary><p>That's the plan, one bottle per athlete. Choose Coach on the waitlist.</p></details>
-  </div>
-</section>
-
-<section class="win r"><h2 class="xl">Hit.</h2></section>
+<section class="win"><p class="tap">Tap to start the stunts</p><h2 class="xl">Hit.</h2></section>
 
 <section class="page back" id="join">
   <h2>Be first on the mat.</h2>
   <form id="f">
     <input type="email" id="em" placeholder="Email address" aria-label="Email address" autocomplete="email" required>
-    <select id="role" aria-label="Your position"><option>Base</option><option>Backspot</option><option>Flyer</option><option>Coach</option><option>Parent</option></select>
     <button class="btn" type="submit">Join the waitlist</button>
   </form>
   <p id="msg" role="status"></p>
@@ -324,7 +253,6 @@ else{
   const o=1-span(cur,3,15);show('open',o).style.opacity=o;$('open').style.transform=`translateY(${-(1-o)*40}px)`;
   $('floor').style.opacity=1-span(cur,14,32);$('floor').style.top=(mid+.339*k)*100+'%';$('floor').style.scale=k;
   $('flood').style.clipPath=`circle(${ease(span(cur,54,73))*Math.hypot(W/2,H*1.04)*1.02}px at 50% 104%)`;
-  [[15,40],[46,66],[74,124]].forEach(([a,b],n)=>{const y=(1-ease(span(cur,a,a+7)))*110-ease(span(cur,b-6,b))*115;show('w'+n,cur>a&&cur<b).firstElementChild.style.transform=`translateY(${y}%)`});
   const e=span(cur,137,148);show('end',e).style.opacity=e;$('end').style.transform=`translateY(${(1-e)*40}px)`;
   document.querySelector('meta[name=theme-color]').content=cur>66&&scrollY<pour.offsetHeight-80?'#2340c4':'#f5efe4'}
  function tick(){raf=0;const t=target(),d=t-cur;cur=Math.abs(d)<.04?t:cur+d*.2;const n=Math.round(cur);if(n!==near||!maps.has(n)){near=n;tend()}paint();if(cur!==t)wake()}
@@ -335,13 +263,13 @@ else{
   k0=Math.min(1,(V-a-b)/(.695*H));c0=W>H?V*.517/H:(a+(V-a-b)/2)/H;drawn='';wake()}
  new ResizeObserver(size).observe(pin);addEventListener('scroll',wake,{passive:true});
  const grab=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()});
- grab('f/first.webp').then(createImageBitmap).then(m=>{first=m;drawn='';wake()},()=>{});
+ grab('f/first.webp?v=2').then(createImageBitmap).then(m=>{first=m;drawn='';wake()},()=>{});
  if(!reduce){
   // every 8th frame first, then every 2nd, then the rest: the whole pour can be scrolled early and sharpens up
   const q=[...Array(N).keys()].sort((a,b)=>(a%8>0)-(b%8>0)||(a%2)-(b%2)||a-b);
-  const next=(tries=0,i=q.shift())=>{if(i===undefined)return;grab(`f/${String(i).padStart(3,'0')}.webp`).then(b=>{blobs[i]=b;if(Math.abs(i-near)<=KEEP)decode(i);next()},()=>tries<2?setTimeout(()=>next(tries+1,i),800):next())};
+  const next=(tries=0,i=q.shift())=>{if(i===undefined)return;grab(`f/${String(i).padStart(3,'0')}.webp?v=2`).then(b=>{blobs[i]=b;if(Math.abs(i-near)<=KEEP)decode(i);next()},()=>tries<2?setTimeout(()=>next(tries+1,i),800):next())};
   for(let c=0;c<6;c++)next();
-  grab('f/last.webp').then(createImageBitmap).then(m=>{last=m;drawn='';wake()},()=>{});
+  grab('f/last.webp?v=2').then(createImageBitmap).then(m=>{last=m;drawn='';wake()},()=>{});
  }
 }
 
@@ -355,26 +283,6 @@ if(!reduce){
 // ---- running header ----
 const cover=$('pour'),onS=()=>$('top').classList.toggle('on',scrollY>cover.offsetHeight-70);
 addEventListener('scroll',onS,{passive:true});onS();
-
-// ---- mat: dust stays with regular chalk, a faint touch mark fades with Zero Drop ----
-const cv=$('cv'),x=cv.getContext('2d');let mode='r',marks=[],W=0,H=0,D=1,running=false,cells=new Set();
-function strips(){x.globalAlpha=1;x.fillStyle='#2340c4';x.fillRect(0,0,cv.width,cv.height);const w=Math.max(150,W/6)*D;x.fillStyle='rgba(10,14,60,.35)';for(let i=w;i<cv.width;i+=w)x.fillRect(i,0,2*D,cv.height);x.fillStyle='rgba(255,255,255,.12)';for(let i=w;i<cv.width;i+=w)x.fillRect(i+2*D,0,D,cv.height)}
-function puff(px,py,n=30,s=30){x.fillStyle='#f7f3ea';for(let i=0;i<n;i++){const a=Math.random()*6.283,r=Math.random()**1.5*s*D;x.globalAlpha=.15+Math.random()*.55;x.beginPath();x.arc(px*D+Math.cos(a)*r,py*D+Math.sin(a)*r,(.4+Math.random()*2)*D,0,7);x.fill()}x.globalAlpha=1;cells.add((px/W*16|0)+'_'+(py/H*12|0))}
-function hand(px,py,k,rot){const c=Math.cos(rot),s=Math.sin(rot),P=(u,v,n,r)=>puff(px+(u*c-v*s)*k,py+(u*s+v*c)*k,n,r*k);
- P(0,0,420,34);P(-8,14,260,28);P(12,12,260,26);[[-30,-46],[-9,-60],[13,-58],[33,-42]].forEach(([u,v])=>{for(let t=.45;t<=1.25;t+=.13)P(u*t,v*t,60,9)});for(let t=.5;t<=1.3;t+=.15)P(-44*t,8*t-6,60,10)}
-function tell(){const p=Math.min(100,Math.round(cells.size/192*20)*5);const t=mode==='z'?'Drag again. This is what we\u2019re making it to leave: nothing.':cells.size>14?`${p}% of the mat is chalk now.`:'Drag your hand across it.';if($('say').textContent!==t)$('say').textContent=t}
-function reset(){D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;cells.clear();marks=[];strips();
- if(mode==='r'){const k=Math.min(1.7,Math.max(1,W/800));const w=W>800;hand(W*(w?.84:.68),H*(w?.42:.56),k,.35);hand(W*(w?.68:.34),H*(w?.68:.66),k,-.3);cells.clear()}tell()}
-function loop(){strips();marks.forEach(m=>{x.globalAlpha=m.t*.3;x.fillStyle='#fff';x.beginPath();x.arc(m.x*D,m.y*D,22*D*m.t,0,7);x.fill();m.t-=.035});x.globalAlpha=1;marks=marks.filter(m=>m.t>0);if(marks.length&&mode==='z')requestAnimationFrame(loop);else running=false}
-let last=null;
-function touch(e){const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
- if(mode==='r'){const n=last?Math.min(12,Math.ceil(Math.hypot(px-last.x,py-last.y)/16)):1;for(let i=1;i<=n;i++)puff(last?last.x+(px-last.x)*i/n:px,last?last.y+(py-last.y)*i/n:py);tell()}
- else{marks.push({x:px,y:py,t:1});if(!running){running=true;requestAnimationFrame(loop)}}
- last={x:px,y:py}}
-cv.addEventListener('pointerdown',e=>{last=null;touch(e)});cv.addEventListener('pointermove',touch);
-['pointerleave','pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>last=null));
-$('seg').addEventListener('change',e=>{mode=e.target.value;reset()});
-let lw=0;new ResizeObserver(()=>{if(cv.clientWidth!==lw||Math.abs(cv.clientHeight-H)>120){lw=cv.clientWidth;reset()}}).observe(cv);
 
 $('f').addEventListener('submit',e=>{e.preventDefault();$('msg').textContent='Thanks. This is a preview, so nothing was saved or sent.';$('f').reset()});
 }
