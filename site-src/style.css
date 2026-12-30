@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 800; font-display: swap; src: url("fonts/bricolage-800.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 500 700; font-display: swap; src: url("fonts/instrument-sans.woff2") format("woff2"); }
+
+html { scroll-behavior: smooth; }
+body { @apply bg-z-cream font-sans text-z-ink; -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+#bottle { scroll-margin-top: 104px; } /* no padding of its own, so clear the fixed header */
+a:focus-visible, button:focus-visible { outline: 3px solid #211714; outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+
+@layer components {
+  .h2 { @apply font-display font-extrabold leading-[0.95] tracking-[-0.045em] [text-wrap:balance]; font-size: clamp(2.6rem, 6vw, 5.5rem); }
+  .btn { @apply inline-flex h-14 items-center rounded-xl px-7 text-[18px] font-bold transition-colors duration-200; }
+}
+
+/* Keeps the name readable over any clip without hiding the stunt in the middle. */
+.hero-shade { background: linear-gradient(90deg, rgb(248 241 227 / .97), rgb(248 241 227 / .9) 38%, rgb(248 241 227 / 0) 66%); }
+
+/* Strips of athletic tape with torn ends. They slap on once when the page opens. */
+.tape {
+  position: absolute; padding: .5em 1.15em; white-space: nowrap;
+  font-weight: 700; font-size: 14px; color: #fff; background: #D6195A;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 17%, 100% 34%, calc(100% - 7px) 50%, 100% 67%, calc(100% - 7px) 84%, 100% 100%, 0 100%, 7px 84%, 0 67%, 7px 50%, 0 34%, 7px 17%);
+  animation: tape-on .45s cubic-bezier(.2, 1.3, .4, 1) both;
+}
+.tape-0 { left: -5%; top: 31%; rotate: -7deg; animation-delay: .5s; }
+.tape-1 { right: -5%; top: 41%; rotate: 5deg; animation-delay: .7s; }
+.tape-2 { left: -5%; top: 84%; rotate: -4deg; animation-delay: .9s; }
+@media (min-width: 1024px) {
+  .tape { font-size: clamp(16px, 2.4svh, 23px); }
+  .tape-0, .tape-2 { left: -17%; }
+  .tape-2 { top: 77%; }
+}
+@keyframes tape-on { from { opacity: 0; scale: 1.5; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tape { animation: none; }
+}
